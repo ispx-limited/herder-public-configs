@@ -14,6 +14,29 @@ metadata:
 spec:
   capability: ping
   title: Ping
+  presentation:
+    description: Reachability and delay from inside the home
+    category: Connectivity
+    headline: "{{ .rtt_avg_ms }} ms, {{ .loss_pct }}% loss"
+    result:
+      - type: stats
+        items:
+          - label: Packet loss
+            field: loss_pct
+            unit: "%"
+            tone:
+              - { above: 5, tone: bad }
+              - { above: 0, tone: warn }
+              - { equals: 0, tone: good }
+          - { label: Average, field: rtt_avg_ms, unit: ms }
+          - { label: Sent, field: sent_count }
+          - { label: Answered, field: success_count }
+      - type: range
+        label: Round trip
+        unit: ms
+        min: rtt_min_ms
+        mid: rtt_avg_ms
+        max: rtt_max_ms
   priority: 10
   deviceSelector:
     matchExpressions:
@@ -56,6 +79,29 @@ metadata:
 spec:
   capability: ping
   title: Ping
+  presentation:
+    description: Reachability and delay from inside the home
+    category: Connectivity
+    headline: "{{ .rtt_avg_ms }} ms, {{ .loss_pct }}% loss"
+    result:
+      - type: stats
+        items:
+          - label: Packet loss
+            field: loss_pct
+            unit: "%"
+            tone:
+              - { above: 5, tone: bad }
+              - { above: 0, tone: warn }
+              - { equals: 0, tone: good }
+          - { label: Average, field: rtt_avg_ms, unit: ms }
+          - { label: Sent, field: sent_count }
+          - { label: Answered, field: success_count }
+      - type: range
+        label: Round trip
+        unit: ms
+        min: rtt_min_ms
+        mid: rtt_avg_ms
+        max: rtt_max_ms
   priority: 10
   deviceSelector:
     matchExpressions:

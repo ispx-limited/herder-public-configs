@@ -7,6 +7,31 @@ metadata:
 spec:
   capability: traceroute
   title: Traceroute
+  presentation:
+    description: The path from inside the home to a host, hop by hop
+    category: Connectivity
+    headline: "{{ count .hops }} hops, {{ .response_time_ms }} ms"
+    result:
+      - type: stats
+        items:
+          - { label: Hops, count: hops }
+          - { label: To destination, field: response_time_ms, unit: ms }
+          - label: Largest step
+            field: largest_step_ms
+            unit: ms
+            digits: 1
+            tone:
+              - { above: 50, tone: warn }
+          - label: Hops with no reply
+            field: silent_hops
+            tone:
+              - { above: 0, tone: warn }
+      - type: path
+        rows: hops
+        name: host
+        detail: address
+        delays: rtt_ms
+        unit: ms
   priority: 10
   deviceSelector:
     matchExpressions:
@@ -52,6 +77,31 @@ metadata:
 spec:
   capability: traceroute
   title: Traceroute
+  presentation:
+    description: The path from inside the home to a host, hop by hop
+    category: Connectivity
+    headline: "{{ count .hops }} hops, {{ .response_time_ms }} ms"
+    result:
+      - type: stats
+        items:
+          - { label: Hops, count: hops }
+          - { label: To destination, field: response_time_ms, unit: ms }
+          - label: Largest step
+            field: largest_step_ms
+            unit: ms
+            digits: 1
+            tone:
+              - { above: 50, tone: warn }
+          - label: Hops with no reply
+            field: silent_hops
+            tone:
+              - { above: 0, tone: warn }
+      - type: path
+        rows: hops
+        name: host
+        detail: address
+        delays: rtt_ms
+        unit: ms
   priority: 10
   deviceSelector:
     matchExpressions:

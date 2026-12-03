@@ -28,6 +28,19 @@ metadata:
 spec:
   capability: channel_scan
   title: Channel scan
+  presentation:
+    description: The chipset's own score for each channel
+    category: WiFi
+    headline: "{{ count .channels }} channels"
+    result:
+      - type: table
+        rows: channels
+        empty: No channels reported.
+        columns:
+          - { label: Channel, field: channel }
+          - { label: Radio, field: radio }
+          - { label: Networks, field: ap_count, align: right }
+          - { label: Score, field: score, align: right }
   priority: 50
   deviceSelector:
     matchLabels:

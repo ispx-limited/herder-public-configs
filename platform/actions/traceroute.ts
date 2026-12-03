@@ -19,6 +19,8 @@ interface Result {
   host: string;
   protocol: string | null;
   response_time_ms: number | null;
+  largest_step_ms: number | null;
+  silent_hops: number;
   hops: Hop[];
 }
 
@@ -75,6 +77,25 @@ for (let i = 1; i <= 64; i++) {
   });
 }
 
+// Where the delay is added. A hop's delay is the mean of its probes,
+// and its step is what it adds to the last hop that answered; a hop
+// that answers faster than the one before it adds nothing.
+let silent = 0;
+let largestStep: number | null = null;
+let previous = 0;
+for (const h of hops) {
+  if (h.rtt_ms.length === 0) {
+    silent++;
+    continue;
+  }
+  let sum = 0;
+  for (const v of h.rtt_ms) sum += v;
+  const mean = sum / h.rtt_ms.length;
+  const step = Math.max(0, mean - previous);
+  if (largestStep === null || step > largestStep) largestStep = step;
+  previous = mean;
+}
+
 const out: Result = {
   capability: action.capability,
   method: action.profile,
@@ -82,6 +103,8 @@ const out: Result = {
   host: action.inputs["host"] ?? "",
   protocol: p[cfg.root + "ProtocolVersion"] ?? action.inputs["protocol"] ?? null,
   response_time_ms: num(p[cfg.root + "ResponseTime"]),
+  largest_step_ms: largestStep === null ? null : Math.round(largestStep * 10) / 10,
+  silent_hops: silent,
   hops: hops,
 };
 

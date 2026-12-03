@@ -17,6 +17,9 @@ metadata:
 spec:
   capability: dsl_line_test
   title: DSL line test
+  presentation:
+    description: The DSL loop diagnostic
+    category: Line
   priority: 5
   deviceSelector:
     matchExpressions:
@@ -42,6 +45,9 @@ metadata:
 spec:
   capability: dsl_line_test
   title: DSL line test
+  presentation:
+    description: The DSL loop diagnostic
+    category: Line
   priority: 5
   deviceSelector:
     matchExpressions:

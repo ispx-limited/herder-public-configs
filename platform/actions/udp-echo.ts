@@ -13,6 +13,7 @@ interface Result {
   host: string;
   success_count: number | null;
   failure_count: number | null;
+  loss_pct: number | null;
   rtt_min_ms: number | null;
   rtt_avg_ms: number | null;
   rtt_max_ms: number | null;
@@ -48,13 +49,18 @@ if (rtts.length > 1) {
   jitter = Math.round((sum / (rtts.length - 1)) * 10) / 10;
 }
 
+const succeeded = num(p[ROOT + "SuccessCount"]);
+const failed = num(p[ROOT + "FailureCount"]);
+const sent = succeeded !== null && failed !== null ? succeeded + failed : 0;
+
 const out: Result = {
   capability: action.capability,
   method: action.profile,
   state: p[ROOT + "DiagnosticsState"] ?? null,
   host: p[ROOT + "Host"] ?? action.inputs["host"] ?? "",
-  success_count: num(p[ROOT + "SuccessCount"]),
-  failure_count: num(p[ROOT + "FailureCount"]),
+  success_count: succeeded,
+  failure_count: failed,
+  loss_pct: sent > 0 ? Math.round(((failed ?? 0) / sent) * 1000) / 10 : null,
   rtt_min_ms: num(p[ROOT + "MinimumResponseTime"]),
   rtt_avg_ms: num(p[ROOT + "AverageResponseTime"]),
   rtt_max_ms: num(p[ROOT + "MaximumResponseTime"]),

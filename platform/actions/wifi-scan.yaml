@@ -54,6 +54,19 @@ metadata:
 spec:
   capability: wifi_scan
   title: WiFi scan
+  presentation:
+    description: The networks this gateway can hear
+    category: WiFi
+    headline: "{{ .neighbours }} networks, strongest {{ .strongest_dbm }} dBm"
+    result:
+      - type: stats
+        items:
+          - { label: Networks heard, field: neighbours }
+          - { label: Strongest, field: strongest_dbm, unit: dBm }
+      - type: list
+        label: Bands
+        rows: bands
+        empty: No bands reported.
   priority: 10
 
   # TR-181 devices, on either protocol. TR-098 has no standard

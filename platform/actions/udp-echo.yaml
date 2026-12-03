@@ -15,6 +15,32 @@ metadata:
 spec:
   capability: udp_echo
   title: UDP echo
+  presentation:
+    description: Delay, jitter and loss against an echo responder
+    category: Connectivity
+    headline: "{{ .rtt_avg_ms }} ms, {{ .jitter_ms }} ms jitter"
+    result:
+      - type: stats
+        items:
+          - label: Packet loss
+            field: loss_pct
+            unit: "%"
+            tone:
+              - { above: 1, tone: bad }
+              - { equals: 0, tone: good }
+          - { label: Average, field: rtt_avg_ms, unit: ms }
+          - label: Jitter
+            field: jitter_ms
+            unit: ms
+            tone:
+              - { above: 30, tone: warn }
+          - { label: Answered, field: success_count }
+      - type: range
+        label: Round trip
+        unit: ms
+        min: rtt_min_ms
+        mid: rtt_avg_ms
+        max: rtt_max_ms
   priority: 10
   deviceSelector:
     matchExpressions:
