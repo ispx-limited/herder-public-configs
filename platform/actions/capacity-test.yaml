@@ -9,6 +9,9 @@ metadata:
 spec:
   capability: capacity_test
   title: Capacity test
+  presentation:
+    description: IP-layer capacity against a test server
+    category: Line
   priority: 10
   deviceSelector:
     matchExpressions:

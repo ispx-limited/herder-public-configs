@@ -18,6 +18,8 @@ interface Result {
   protocol: string | null;
   success_count: number | null;
   failure_count: number | null;
+  sent_count: number | null;
+  loss_pct: number | null;
   rtt_avg_ms: number | null;
   rtt_min_ms: number | null;
   rtt_max_ms: number | null;
@@ -50,6 +52,10 @@ function num(v: string | undefined): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
+const succeeded = num(p[root + "SuccessCount"]);
+const failed = num(p[root + "FailureCount"]);
+const sent = succeeded !== null && failed !== null ? succeeded + failed : null;
+
 const out: Result = {
   capability: action.capability,
   method: action.profile,
@@ -63,8 +69,12 @@ const out: Result = {
     p[root + "X_0000C5_IPv6Preferred"] ??
     action.inputs["protocol"] ??
     null,
-  success_count: num(p[root + "SuccessCount"]),
-  failure_count: num(p[root + "FailureCount"]),
+  success_count: succeeded,
+  failure_count: failed,
+  sent_count: sent,
+  // Null rather than 0 when nothing was sent: a test that never ran
+  // lost no packets, and 0% would read as a clean line.
+  loss_pct: sent ? Math.round(((failed ?? 0) / sent) * 1000) / 10 : null,
   rtt_avg_ms: num(p[root + "AverageResponseTime"]),
   rtt_min_ms: num(p[root + "MinimumResponseTime"]),
   rtt_max_ms: num(p[root + "MaximumResponseTime"]),

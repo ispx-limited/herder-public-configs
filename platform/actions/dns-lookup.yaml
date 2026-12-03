@@ -14,6 +14,23 @@ metadata:
 spec:
   capability: dns_lookup
   title: DNS lookup
+  presentation:
+    description: Name resolution with the resolver the home uses
+    category: Connectivity
+    headline: "{{ count .addresses }} addresses"
+    result:
+      - type: list
+        label: Addresses
+        rows: addresses
+        empty: No addresses returned.
+      - type: table
+        rows: attempts
+        empty: No attempts reported.
+        columns:
+          - { label: Resolver, field: dns_server_ip }
+          - { label: Answer, field: answer_type }
+          - { label: Status, field: status }
+          - { label: Time, field: response_time_ms, unit: ms, align: right }
   priority: 10
   deviceSelector:
     matchExpressions:
@@ -47,6 +64,23 @@ metadata:
 spec:
   capability: dns_lookup
   title: DNS lookup
+  presentation:
+    description: Name resolution with the resolver the home uses
+    category: Connectivity
+    headline: "{{ count .addresses }} addresses"
+    result:
+      - type: list
+        label: Addresses
+        rows: addresses
+        empty: No addresses returned.
+      - type: table
+        rows: attempts
+        empty: No attempts reported.
+        columns:
+          - { label: Resolver, field: dns_server_ip }
+          - { label: Answer, field: answer_type }
+          - { label: Status, field: status }
+          - { label: Time, field: response_time_ms, unit: ms, align: right }
   priority: 10
   deviceSelector:
     matchExpressions:

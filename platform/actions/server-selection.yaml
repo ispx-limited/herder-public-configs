@@ -12,6 +12,9 @@ metadata:
 spec:
   capability: server_selection
   title: Server selection
+  presentation:
+    description: The fastest of a list of hosts
+    category: Line
   priority: 10
   deviceSelector:
     matchExpressions:

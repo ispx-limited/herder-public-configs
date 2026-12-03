@@ -9,6 +9,9 @@ metadata:
 spec:
   capability: self_test
   title: Self test
+  presentation:
+    description: The vendor's own hardware check
+    category: Device
   priority: 10
   deviceSelector:
     matchExpressions:
@@ -34,6 +37,9 @@ metadata:
 spec:
   capability: self_test
   title: Self test
+  presentation:
+    description: The vendor's own hardware check
+    category: Device
   priority: 10
   deviceSelector:
     matchExpressions:
