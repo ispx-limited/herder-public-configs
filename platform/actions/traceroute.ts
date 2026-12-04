@@ -19,6 +19,7 @@ interface Result {
   host: string;
   protocol: string | null;
   response_time_ms: number | null;
+  destination_rtt_ms: number | null;
   largest_step_ms: number | null;
   silent_hops: number;
   hops: Hop[];
@@ -96,6 +97,15 @@ for (const h of hops) {
   previous = mean;
 }
 
+// The delay to the far end is the last hop's, and only when the trace
+// got there. ResponseTime is not that figure on every device: TR-098
+// calls it the response time of the test, and an ARRIS NVG578LX
+// reports the time the whole test ran, fifteen seconds for a route
+// whose last hop answers in eight milliseconds when one hop on the way
+// times out three tries.
+const state = p[cfg.root + "DiagnosticsState"] ?? null;
+const reached = state === "Complete" && hops.length > 0 && hops[hops.length - 1].rtt_ms.length > 0;
+
 const out: Result = {
   capability: action.capability,
   method: action.profile,
@@ -103,6 +113,7 @@ const out: Result = {
   host: action.inputs["host"] ?? "",
   protocol: p[cfg.root + "ProtocolVersion"] ?? action.inputs["protocol"] ?? null,
   response_time_ms: num(p[cfg.root + "ResponseTime"]),
+  destination_rtt_ms: reached ? Math.round(previous * 10) / 10 : null,
   largest_step_ms: largestStep === null ? null : Math.round(largestStep * 10) / 10,
   silent_hops: silent,
   hops: hops,
