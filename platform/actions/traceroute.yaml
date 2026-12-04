@@ -10,12 +10,12 @@ spec:
   presentation:
     description: The path from inside the home to a host, hop by hop
     category: Connectivity
-    headline: "{{ count .hops }} hops, {{ .response_time_ms }} ms"
+    headline: "{{ count .hops }} hops, {{ .destination_rtt_ms }} ms"
     result:
       - type: stats
         items:
           - { label: Hops, count: hops }
-          - { label: To destination, field: response_time_ms, unit: ms }
+          - { label: To destination, field: destination_rtt_ms, unit: ms, digits: 1 }
           - label: Largest step
             field: largest_step_ms
             unit: ms
@@ -80,12 +80,12 @@ spec:
   presentation:
     description: The path from inside the home to a host, hop by hop
     category: Connectivity
-    headline: "{{ count .hops }} hops, {{ .response_time_ms }} ms"
+    headline: "{{ count .hops }} hops, {{ .destination_rtt_ms }} ms"
     result:
       - type: stats
         items:
           - { label: Hops, count: hops }
-          - { label: To destination, field: response_time_ms, unit: ms }
+          - { label: To destination, field: destination_rtt_ms, unit: ms, digits: 1 }
           - label: Largest step
             field: largest_step_ms
             unit: ms
