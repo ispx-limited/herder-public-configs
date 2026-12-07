@@ -6,8 +6,8 @@
 # command key is the task id), the DUStateChange! event settles it with
 # the deployment unit's state, version and fault, and value and object
 # changes under the two inventories keep the platform's view of what is
-# installed honest
-# when an app is installed or removed from outside the ACS.
+# installed honest when an app is installed or removed from outside the
+# ACS.
 #
 # The parameters list repeats the subscribed paths: the telemetry
 # consumer stores a change only for a path a profile names.
