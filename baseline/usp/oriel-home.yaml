@@ -1,8 +1,14 @@
 # The Oriel Home app's readings, streamed: ValueChange on the lights and
 # the thermostat so a light switched at the wall and a temperature
 # that drifts reach the platform without polling, and ObjectDeletion on
-# the app's object so its parameters leave the device's view when the
-# app is uninstalled.
+# the app's tables so a light the app removes leaves the device's view.
+# ObjectDeletion names a multi-instance table: an agent refuses the
+# subscription on the app's root object, Device.X_ORIEL_Home., which is
+# a singleton.
+#
+# The names and rooms are here too: the household can rename a light or
+# move it to another room from the app, and they head the cards on the
+# device page, so a change has to reach the platform like any other.
 #
 # Scoped to the same tag as the Oriel Home section on the device page
 # (baseline/tr181/device-profile.yaml). An agent does accept a
@@ -33,21 +39,31 @@ spec:
   subscriptions:
     - notifType: ValueChange
       referenceList:
+        - Device.X_ORIEL_Home.Light.{i}.Name
+        - Device.X_ORIEL_Home.Light.{i}.Room
         - Device.X_ORIEL_Home.Light.{i}.On
         - Device.X_ORIEL_Home.Light.{i}.Brightness
         - Device.X_ORIEL_Home.Light.{i}.Color
+        - Device.X_ORIEL_Home.Thermostat.{i}.Name
         - Device.X_ORIEL_Home.Thermostat.{i}.Temperature
         - Device.X_ORIEL_Home.Thermostat.{i}.Setpoint
         - Device.X_ORIEL_Home.Thermostat.{i}.Mode
     - notifType: ObjectDeletion
       referenceList:
-        - Device.X_ORIEL_Home.
+        - Device.X_ORIEL_Home.Light.
+        - Device.X_ORIEL_Home.Thermostat.
   parameters:
+    - path: "Device.X_ORIEL_Home.Light.{i}.Name"
+      interval: 0
+    - path: "Device.X_ORIEL_Home.Light.{i}.Room"
+      interval: 0
     - path: "Device.X_ORIEL_Home.Light.{i}.On"
       interval: 0
     - path: "Device.X_ORIEL_Home.Light.{i}.Brightness"
       interval: 0
     - path: "Device.X_ORIEL_Home.Light.{i}.Color"
+      interval: 0
+    - path: "Device.X_ORIEL_Home.Thermostat.{i}.Name"
       interval: 0
     - path: "Device.X_ORIEL_Home.Thermostat.{i}.Temperature"
       interval: 0
