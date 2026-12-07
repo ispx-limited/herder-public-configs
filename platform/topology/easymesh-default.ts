@@ -97,6 +97,8 @@
     assoc: string;
     signal: string;
   }
+  // Addresses a client node carries; the count beyond is stated.
+  const MAX_ADDRESSES = 8;
   const hostByMAC: Record<string, HostMeta> = {};
   const hosts = batch.matches("Device.Hosts.Host.*");
   for (let i = 0; i < hosts.length; i++) {
@@ -112,7 +114,17 @@
     const v6List = batch.matches(
       "Device.Hosts.Host." + h.$indexes.Host + ".IPv6Address.*.IPAddress",
     );
-    const v6 = v6List.map(function (e) { return (e.IPAddress as string | undefined) || ""; }).join(",");
+    // Link-local is dropped as in the TR-098 rule, and the list is
+    // bounded: a Sagemcom keeps every privacy address a phone has used,
+    // and forty of them joined passed the 1,024-character label cap.
+    const v6All: string[] = [];
+    for (let k = 0; k < v6List.length; k++) {
+      const a = ((v6List[k].IPAddress as string | undefined) || "").trim();
+      if (a === "" || a.toLowerCase().indexOf("fe80:") === 0 || v6All.indexOf(a) >= 0) continue;
+      v6All.push(a);
+    }
+    const v6 = v6All.slice(0, MAX_ADDRESSES).join(",") +
+      (v6All.length > MAX_ADDRESSES ? ",+" + (v6All.length - MAX_ADDRESSES) + " more" : "");
 
     hostByMAC[mac] = {
       hostname: (h.HostName as string | undefined) || "",

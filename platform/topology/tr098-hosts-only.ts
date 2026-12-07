@@ -198,6 +198,12 @@
       if (a.family === "ipv6" && v6.indexOf(a.address) < 0) v6.push(a.address);
     }
 
+    // Bounded: a gateway that never forgets a host's addresses gave
+    // one phone forty, and the joined list passed the 1,024-character
+    // label cap. The count beyond the first few is stated, not dropped.
+    const bounded = (list: string[]): string =>
+      list.slice(0, 8).join(", ") + (list.length > 8 ? ", +" + (list.length - 8) + " more" : "");
+
     const lease = parseInt(String(h.LeaseTimeRemaining || ""), 10);
     const ifType = (h.InterfaceType as string | undefined) || "";
 
@@ -210,8 +216,8 @@
       hostname: (h.HostName as string | undefined) || undefined,
       ipv4: v4.length > 0 ? v4[0] : undefined,
       ipv6: v6.length > 0 ? v6[0] : undefined,
-      ipv4_all: v4.length > 1 ? v4.join(", ") : undefined,
-      ipv6_all: v6.length > 1 ? v6.join(", ") : undefined,
+      ipv4_all: v4.length > 1 ? bounded(v4) : undefined,
+      ipv6_all: v6.length > 1 ? bounded(v6) : undefined,
       active: active === "true" || active === "1" ? true
         : active === "false" || active === "0" ? false
           : undefined,
