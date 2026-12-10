@@ -20801,3 +20801,742 @@ devices:
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
+  - device: unknown-tr181-oriel-home
+    labels:
+      dataModel:device: ""
+      manufacturer: Acme
+      oui: "001122"
+      productClass: Gateway
+      protocol:cwmp: ""
+      protocol:usp: ""
+      tag:app:oriel-home: ""
+    mapping:
+      name: baseline-tr181-cwmp
+      decidedBy: priority
+      candidates:
+        - baseline-tr181-cwmp(20/2)
+        - baseline-tr181(10/1)
+        - dataelements-wifi-rf(1/1)
+    deviceProfile:
+      name: baseline-tr181-ui
+      candidates:
+        - baseline-tr181-ui(10/1)
+      overlays:
+        - oriel-home-ui
+    telemetry:
+      profiles:
+        - usp-oriel-home
+        - dataelements-wifi-rf
+        - dataelements-wifi-scan
+        - tr181-ethernet
+        - tr181-hosts
+        - tr181-ip
+        - tr181-multiap
+        - tr181-nat
+        - tr181-system
+        - tr181-voice
+        - tr181-voice-i1
+        - tr181-wifi
+        - tr181-wifi-neighbors
+        - tr181-wifi-rf
+        - usp-firmware-operations
+        - usp-software-modules
+        - usp-topology-live
+        - usp-wan-sampled
+        - usp-wan-status
+        - usp-wifi-realtime
+        - usp-wifi-sampled
+      parameters:
+        - path: Device.X_ORIEL_Home.Light.*.Name
+          source: usp-oriel-home
+          interval: 0
+        - path: Device.X_ORIEL_Home.Light.*.Room
+          source: usp-oriel-home
+          interval: 0
+        - path: Device.X_ORIEL_Home.Light.*.On
+          source: usp-oriel-home
+          interval: 0
+        - path: Device.X_ORIEL_Home.Light.*.Brightness
+          source: usp-oriel-home
+          interval: 0
+        - path: Device.X_ORIEL_Home.Light.*.Color
+          source: usp-oriel-home
+          interval: 0
+        - path: Device.X_ORIEL_Home.Thermostat.*.Name
+          source: usp-oriel-home
+          interval: 0
+        - path: Device.X_ORIEL_Home.Thermostat.*.Temperature
+          source: usp-oriel-home
+          interval: 0
+        - path: Device.X_ORIEL_Home.Thermostat.*.Setpoint
+          source: usp-oriel-home
+          interval: 0
+        - path: Device.X_ORIEL_Home.Thermostat.*.Mode
+          source: usp-oriel-home
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.ControllerID
+          source: dataelements-wifi-rf
+          interval: 3600
+        - path: Device.WiFi.DataElements.Network.Device.*.ID
+          source: dataelements-wifi-rf
+          interval: 3600
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.ID
+          source: dataelements-wifi-rf
+          interval: 3600
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.CurrentOperatingClasses.*.Class
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.CurrentOperatingClasses.*.Channel
+          source: dataelements-wifi-rf
+          interval: 900
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.CurrentOperatingClassProfile.*.Class
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.CurrentOperatingClassProfile.*.Channel
+          source: dataelements-wifi-rf
+          interval: 900
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.Utilization
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.Transmit
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.ReceiveSelf
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.ReceiveOther
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.Noise
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.BSSID
+          source: dataelements-wifi-rf
+          interval: 3600
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.SSID
+          source: dataelements-wifi-rf
+          interval: 3600
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.UnicastBytesSent
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.UnicastBytesReceived
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.MACAddress
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.Hostname
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.SignalStrength
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.LastDataDownlinkRate
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.LastDataUplinkRate
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.LastConnectTime
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.BytesSent
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.BytesReceived
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.RetransCount
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.MultiAPSTA.SteeringSummaryStats.BTMAttempts
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.MultiAPSTA.SteeringSummaryStats.BTMSuccesses
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.MultiAPSTA.SteeringSummaryStats.BlacklistAttempts
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.BSS.*.STA.*.MultiAPSTA.SteeringSummaryStats.BlacklistSuccesses
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.MultiAPSteeringSummaryStats.BTMAttempts
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.MultiAPSteeringSummaryStats.BTMSuccesses
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.MultiAPSteeringSummaryStats.BlacklistAttempts
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.MultiAPSteeringSummaryStats.BlacklistSuccesses
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.MultiAPDevice.Backhaul.Stats.SignalStrength
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.MultiAPDevice.Backhaul.Stats.LinkUtilization
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.MultiAPDevice.Backhaul.Stats.LastDataDownlinkRate
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.MultiAPDevice.Backhaul.Stats.LastDataUplinkRate
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.MultiAPDevice.Backhaul.Stats.BytesSent
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.MultiAPDevice.Backhaul.Stats.BytesReceived
+          source: dataelements-wifi-rf
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.CACStatus.*.CACNonOccupancyChannel.*.OpClass
+          source: dataelements-wifi-rf
+          interval: 900
+        - path: Device.WiFi.DataElements.Network.Device.*.CACStatus.*.CACNonOccupancyChannel.*.Channel
+          source: dataelements-wifi-rf
+          interval: 900
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.ScanResult.*.OpClassScan.*.ChannelScan.*.Channel
+          source: dataelements-wifi-scan
+          interval: 900
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.ScanResult.*.OpClassScan.*.ChannelScan.*.NeighborBSS.*.BSSID
+          source: dataelements-wifi-scan
+          interval: 3600
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.ScanResult.*.OpClassScan.*.ChannelScan.*.NeighborBSS.*.SignalStrength
+          source: dataelements-wifi-scan
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Radio.*.ScanResult.*.OpClassScan.*.ChannelScan.*.NeighborBSS.*.ChannelBandwidth
+          source: dataelements-wifi-scan
+          interval: 900
+        - path: Device.Ethernet.Interface.*.Enable
+          source: tr181-ethernet
+          interval: 900
+        - path: Device.Ethernet.Interface.*.Status
+          source: tr181-ethernet
+          interval: 0
+        - path: Device.Ethernet.Interface.*.Upstream
+          source: tr181-ethernet
+          interval: 0
+        - path: Device.Ethernet.Interface.*.Alias
+          source: tr181-ethernet
+          interval: 3600
+        - path: Device.Ethernet.Interface.*.MACAddress
+          source: tr181-ethernet
+          interval: 0
+        - path: Device.Ethernet.Link.*.MACAddress
+          source: tr181-ethernet
+          interval: 0
+        - path: Device.Ethernet.Interface.*.LowerLayers
+          source: tr181-ethernet
+          interval: 0
+        - path: Device.Ethernet.Interface.*.MaxBitRate
+          source: tr181-ethernet
+          interval: 3600
+        - path: Device.Ethernet.Interface.*.DuplexMode
+          source: tr181-ethernet
+          interval: 3600
+        - path: Device.Ethernet.Interface.*.CurrentBitRate
+          source: tr181-ethernet
+          interval: 900
+        - path: Device.Ethernet.Interface.*.Stats.BytesSent
+          source: tr181-ethernet
+          interval: 0
+        - path: Device.Ethernet.Interface.*.Stats.BytesReceived
+          source: tr181-ethernet
+          interval: 0
+        - path: Device.Ethernet.Interface.*.Stats.PacketsSent
+          source: tr181-ethernet
+          interval: 0
+        - path: Device.Ethernet.Interface.*.Stats.PacketsReceived
+          source: tr181-ethernet
+          interval: 0
+        - path: Device.Ethernet.Interface.*.Stats.ErrorsSent
+          source: tr181-ethernet
+          interval: 0
+        - path: Device.Ethernet.Interface.*.Stats.ErrorsReceived
+          source: tr181-ethernet
+          interval: 0
+        - path: Device.Hosts.HostNumberOfEntries
+          source: tr181-hosts
+          interval: 0
+        - path: Device.Hosts.Host.*.Active
+          source: tr181-hosts
+          interval: 0
+        - path: Device.Hosts.Host.*.HostName
+          source: tr181-hosts
+          interval: 0
+        - path: Device.Hosts.Host.*.IPAddress
+          source: tr181-hosts
+          interval: 0
+        - path: Device.Hosts.Host.*.PhysAddress
+          source: tr181-hosts
+          interval: 0
+        - path: Device.Hosts.Host.*.AddressSource
+          source: tr181-hosts
+          interval: 0
+        - path: Device.Hosts.Host.*.Layer1Interface
+          source: tr181-hosts
+          interval: 0
+        - path: Device.Hosts.Host.*.Layer3Interface
+          source: tr181-hosts
+          interval: 0
+        - path: Device.WiFi.EndPoint.*.Status
+          source: tr181-hosts
+          interval: 0
+        - path: Device.WiFi.EndPoint.*.SSIDReference
+          source: tr181-hosts
+          interval: 0
+        - path: Device.WiFi.EndPoint.*.Stats.SignalStrength
+          source: tr181-hosts
+          interval: 0
+        - path: Device.IP.Interface.*.Enable
+          source: tr181-ip
+          interval: 0
+        - path: Device.IP.Interface.*.Status
+          source: tr181-ip
+          interval: 0
+        - path: Device.IP.Interface.*.Type
+          source: tr181-ip
+          interval: 0
+        - path: Device.IP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 0
+        - path: Device.IP.Interface.*.LastChange
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv4Address.*.IPAddress
+          source: tr181-ip
+          interval: 0
+        - path: Device.IP.Interface.*.IPv4Address.*.SubnetMask
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv4Address.*.AddressingType
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Address.*.IPAddress
+          source: tr181-ip
+          interval: 0
+        - path: Device.IP.Interface.*.IPv6Address.*.Origin
+          source: tr181-ip
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.Manufacturer
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.ManufacturerOUI
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.ModelName
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.SerialNumber
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.SoftwareVersion
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.SignalStrength
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.Radio.*.Enable
+          source: tr181-multiap
+          interval: 900
+        - path: Device.WiFi.MultiAP.APDevice.*.Radio.*.OperatingFrequencyBand
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.Radio.*.Channel
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.Radio.*.AP.*.BSSID
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.Radio.*.AP.*.SSID
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.Radio.*.AP.*.AssociatedDevice.*.MACAddress
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.Radio.*.AP.*.AssociatedDevice.*.SignalStrength
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.MultiAP.APDevice.*.Radio.*.AP.*.AssociatedDevice.*.LastDataDownlinkRate
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.ID
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.Manufacturer
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.MultiAPDevice.Backhaul.LinkType
+          source: tr181-multiap
+          interval: 0
+        - path: Device.WiFi.DataElements.Network.Device.*.MultiAPDevice.Backhaul.MACAddress
+          source: tr181-multiap
+          interval: 0
+        - path: Device.NAT.PortMappingNumberOfEntries
+          source: tr181-nat
+          interval: 0
+        - path: Device.NAT.PortMapping.*.Enable
+          source: tr181-nat
+          interval: 0
+        - path: Device.NAT.PortMapping.*.Status
+          source: tr181-nat
+          interval: 0
+        - path: Device.NAT.PortMapping.*.Description
+          source: tr181-nat
+          interval: 0
+        - path: Device.NAT.PortMapping.*.Protocol
+          source: tr181-nat
+          interval: 0
+        - path: Device.NAT.PortMapping.*.ExternalPort
+          source: tr181-nat
+          interval: 0
+        - path: Device.NAT.PortMapping.*.InternalPort
+          source: tr181-nat
+          interval: 0
+        - path: Device.NAT.PortMapping.*.InternalClient
+          source: tr181-nat
+          interval: 0
+        - path: Device.NAT.PortMapping.*.RemoteHost
+          source: tr181-nat
+          interval: 0
+        - path: Device.NAT.PortMapping.*.LeaseDuration
+          source: tr181-nat
+          interval: 0
+        - path: Device.DeviceInfo.Manufacturer
+          source: tr181-system
+          interval: 3600
+        - path: Device.DeviceInfo.ManufacturerOUI
+          source: tr181-system
+          interval: 3600
+        - path: Device.DeviceInfo.ModelName
+          source: tr181-system
+          interval: 3600
+        - path: Device.DeviceInfo.ProductClass
+          source: tr181-system
+          interval: 3600
+        - path: Device.DeviceInfo.SerialNumber
+          source: tr181-system
+          interval: 3600
+        - path: Device.DeviceInfo.Description
+          source: tr181-system
+          interval: 3600
+        - path: Device.DeviceInfo.HardwareVersion
+          source: tr181-system
+          interval: 3600
+        - path: Device.DeviceInfo.SoftwareVersion
+          source: tr181-system
+          interval: 3600
+        - path: Device.DeviceInfo.UpTime
+          source: tr181-system
+          interval: 900
+        - path: Device.ManagementServer.PeriodicInformEnable
+          source: tr181-system
+          interval: 3600
+        - path: Device.ManagementServer.PeriodicInformInterval
+          source: tr181-system
+          interval: 3600
+        - path: Device.ManagementServer.ConnReqJabberID
+          source: tr181-system
+          interval: 3600
+        - path: Device.ManagementServer.STUNEnable
+          source: tr181-system
+          interval: 3600
+        - path: Device.ManagementServer.NATDetected
+          source: tr181-system
+          interval: 0
+        - path: Device.ManagementServer.UDPConnectionRequestAddress
+          source: tr181-system
+          interval: 0
+        - path: Device.GatewayInfo.ManufacturerOUI
+          source: tr181-system
+          interval: 3600
+        - path: Device.GatewayInfo.ProductClass
+          source: tr181-system
+          interval: 3600
+        - path: Device.GatewayInfo.SerialNumber
+          source: tr181-system
+          interval: 3600
+        - path: Device.UserInterface.RemoteAccess.Enable
+          source: tr181-system
+          interval: 3600
+        - path: Device.UserInterface.RemoteAccess.Port
+          source: tr181-system
+          interval: 3600
+        - path: Device.UserInterface.RemoteAccess.Protocol
+          source: tr181-system
+          interval: 3600
+        - path: Device.UserInterface.RemoteAccess.SupportedProtocols
+          source: tr181-system
+          interval: 3600
+        - path: Device.DeviceInfo.MemoryStatus.Total
+          source: tr181-system
+          interval: 3600
+        - path: Device.DeviceInfo.MemoryStatus.Free
+          source: tr181-system
+          interval: 900
+        - path: Device.DeviceInfo.ProcessStatus.CPUUsage
+          source: tr181-system
+          interval: 900
+        - path: Device.DeviceInfo.TemperatureStatus.TemperatureSensor.*.Name
+          source: tr181-system
+          interval: 3600
+        - path: Device.DeviceInfo.TemperatureStatus.TemperatureSensor.*.Value
+          source: tr181-system
+          interval: 900
+        - path: Device.DeviceInfo.TemperatureStatus.TemperatureSensor.*.Status
+          source: tr181-system
+          interval: 900
+        - path: Device.Services.VoiceService.*.CallControl.Line.*.Status
+          source: tr181-voice
+          interval: 0
+        - path: Device.Services.VoiceService.*.CallControl.Line.*.CallStatus
+          source: tr181-voice
+          interval: 0
+        - path: Device.Services.VoiceService.*.CallControl.Line.*.Enable
+          source: tr181-voice
+          interval: 0
+        - path: Device.Services.VoiceService.*.CallControl.Line.*.DirectoryNumber
+          source: tr181-voice
+          interval: 0
+        - path: Device.Services.VoiceService.*.SIP.Client.*.AuthUserName
+          source: tr181-voice
+          interval: 0
+        - path: Device.Services.VoiceService.*.SIP.Network.*.RegistrarServer
+          source: tr181-voice
+          interval: 0
+        - path: Device.Services.VoiceService.*.SIP.Network.*.ProxyServer
+          source: tr181-voice
+          interval: 0
+        - path: Device.Services.VoiceService.*.VoiceProfile.*.Line.*.Status
+          source: tr181-voice-i1
+          interval: 0
+        - path: Device.Services.VoiceService.*.VoiceProfile.*.Line.*.CallState
+          source: tr181-voice-i1
+          interval: 0
+        - path: Device.Services.VoiceService.*.VoiceProfile.*.Line.*.Enable
+          source: tr181-voice-i1
+          interval: 0
+        - path: Device.Services.VoiceService.*.VoiceProfile.*.Line.*.DirectoryNumber
+          source: tr181-voice-i1
+          interval: 0
+        - path: Device.Services.VoiceService.*.VoiceProfile.*.Line.*.SIP.AuthUserName
+          source: tr181-voice-i1
+          interval: 0
+        - path: Device.Services.VoiceService.*.VoiceProfile.*.SIP.RegistrarServer
+          source: tr181-voice-i1
+          interval: 3600
+        - path: Device.Services.VoiceService.*.VoiceProfile.*.SIP.ProxyServer
+          source: tr181-voice-i1
+          interval: 3600
+        - path: Device.WiFi.Radio.*.Enable
+          source: tr181-wifi
+          interval: 900
+        - path: Device.WiFi.Radio.*.Status
+          source: tr181-wifi
+          interval: 900
+        - path: Device.WiFi.Radio.*.OperatingFrequencyBand
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.Radio.*.Channel
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.Radio.*.OperatingStandards
+          source: tr181-wifi
+          interval: 3600
+        - path: Device.WiFi.Radio.*.OperatingChannelBandwidth
+          source: tr181-wifi
+          interval: 900
+        - path: Device.WiFi.Radio.*.TransmitPower
+          source: tr181-wifi
+          interval: 900
+        - path: Device.WiFi.Radio.*.ChannelLastSelectionReason
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.Radio.*.ChannelLastChange
+          source: tr181-wifi
+          interval: 900
+        - path: Device.WiFi.Radio.*.SupportedFrequencyBands
+          source: tr181-wifi
+          interval: 3600
+        - path: Device.WiFi.Radio.*.PossibleChannels
+          source: tr181-wifi
+          interval: 3600
+        - path: Device.WiFi.Radio.*.SupportedOperatingChannelBandwidths
+          source: tr181-wifi
+          interval: 3600
+        - path: Device.WiFi.Radio.*.AutoChannelEnable
+          source: tr181-wifi
+          interval: 900
+        - path: Device.WiFi.Radio.*.Stats.BytesSent
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.Radio.*.Stats.BytesReceived
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.SSID.*.Enable
+          source: tr181-wifi
+          interval: 900
+        - path: Device.WiFi.SSID.*.Status
+          source: tr181-wifi
+          interval: 900
+        - path: Device.WiFi.SSID.*.SSID
+          source: tr181-wifi
+          interval: 900
+        - path: Device.WiFi.SSID.*.Alias
+          source: tr181-wifi
+          interval: 3600
+        - path: Device.WiFi.SSID.*.BSSID
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.SSID.*.MACAddress
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.SSID.*.LowerLayers
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.SSID.*.Stats.BytesSent
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.SSID.*.Stats.BytesReceived
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.SSID.*.Stats.RetransCount
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.SSID.*.Stats.FailedRetransCount
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.Enable
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.SSIDReference
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.SSIDAdvertisementEnabled
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.Security.ModeEnabled
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.Security.ModesSupported
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDeviceNumberOfEntries
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.MACAddress
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.AuthenticationState
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.LastDataDownlinkRate
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.LastDataUplinkRate
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.SignalStrength
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.OperatingStandard
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.Active
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.Retransmissions
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.Stats.BytesSent
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.Stats.BytesReceived
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.Noise
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.SNR
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.Stats.RetransCount
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.AssociatedDevice.*.AssociationTime
+          source: tr181-wifi
+          interval: 0
+        - path: Device.WiFi.NeighboringWiFiDiagnostic.DiagnosticsState
+          source: tr181-wifi-neighbors
+          interval: 900
+        - path: Device.WiFi.NeighboringWiFiDiagnostic.ResultNumberOfEntries
+          source: tr181-wifi-neighbors
+          interval: 900
+        - path: Device.WiFi.NeighboringWiFiDiagnostic.Result.*.Radio
+          source: tr181-wifi-neighbors
+          interval: 900
+        - path: Device.WiFi.NeighboringWiFiDiagnostic.Result.*.BSSID
+          source: tr181-wifi-neighbors
+          interval: 900
+        - path: Device.WiFi.NeighboringWiFiDiagnostic.Result.*.Channel
+          source: tr181-wifi-neighbors
+          interval: 900
+        - path: Device.WiFi.NeighboringWiFiDiagnostic.Result.*.SignalStrength
+          source: tr181-wifi-neighbors
+          interval: 0
+        - path: Device.WiFi.NeighboringWiFiDiagnostic.Result.*.OperatingFrequencyBand
+          source: tr181-wifi-neighbors
+          interval: 900
+        - path: Device.WiFi.NeighboringWiFiDiagnostic.Result.*.OperatingChannelBandwidth
+          source: tr181-wifi-neighbors
+          interval: 900
+        - path: Device.WiFi.NeighboringWiFiDiagnostic.Result.*.Noise
+          source: tr181-wifi-neighbors
+          interval: 0
+        - path: Device.WiFi.Radio.*.ChannelUtilization
+          source: tr181-wifi-rf
+          interval: 0
+        - path: Device.WiFi.Radio.*.Stats.Noise
+          source: tr181-wifi-rf
+          interval: 0
+        - path: Device.WiFi.Radio.*.Stats.FCSErrorCount
+          source: tr181-wifi-rf
+          interval: 0
+        - path: Device.WiFi.Radio.*.Stats.TotalChannelChangeCount
+          source: tr181-wifi-rf
+          interval: 0
+        - path: Device.WiFi.Radio.*.Stats.AutoDFSChannelChangeCount
+          source: tr181-wifi-rf
+          interval: 0
+        - path: Device.SoftwareModules.DeploymentUnit.*.Status
+          source: usp-software-modules
+          interval: 0
+        - path: Device.SoftwareModules.ExecutionUnit.*.Status
+          source: usp-software-modules
+          interval: 0
+    enrichment:
+      - baseline-experience-score(210)
+      - generic-client-wifi(200)
+      - wifi-client-events(200)
+      - device-addresses(100)
+      - easymesh-topology-default(100)
+      - topology-gateway(100)
+      - topology-identity(100)
+    actions:
+      capacity_test: capacity-test-tr181(10)
+      channel_scan: ""
+      check_credentials: check-credentials-tr181(10)
+      dns_lookup: dns-lookup-tr181(10)
+      dsl_line_test: dsl-line-test-tr181(5)
+      ping: ping-tr181(10)
+      self_test: self-test-tr181(10)
+      server_selection: server-selection-tr181(10)
+      speedtest: ""
+      traceroute: traceroute-tr181(10)
+      udp_echo: udp-echo-tr181(10)
+      wifi_scan: wifi-scan-tr181(10)
