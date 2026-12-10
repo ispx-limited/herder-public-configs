@@ -162,6 +162,17 @@ declare global {
     xmppCredential(): { username: string; password: string } | null;
 
     /**
+     * The credential the device presents to Herder's HTTP bulk data
+     * collector, issued on first call and the same on every call
+     * after. A rule writes it wherever the reporter on the device
+     * reads its collector from: a Bulk Data profile's `HTTP.Username`
+     * and `HTTP.Password`, or the userinfo of a collector URL for an
+     * agent that takes one. The password is URL safe. Null when the
+     * role running the script has no credential store.
+     */
+    bulkDataCredential(): { username: string; password: string } | null;
+
+    /**
      * The credential the ACS authenticates a connection request with,
      * issued on first call and the same on every call after. A rule
      * writes it into `canonical.mgmt.connection_request_username` and
