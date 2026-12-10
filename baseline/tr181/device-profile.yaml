@@ -143,8 +143,7 @@ spec:
       icon: wrench
       component: maintenance
 ---
-# The same page with an Oriel Home section, for the gateways that carry
-# the Oriel Home app.
+# The Oriel Home tab, for the gateways that carry the Oriel Home app.
 #
 # The selector is a tag rather than anything the app itself reports.
 # Whether a household has the smart-home product is the operator's
@@ -152,16 +151,16 @@ spec:
 # the same way ring and SLA tags arrive; a section bound to live
 # install state would come and go through an upgrade.
 #
-# Priority 20: above the baseline it extends, below every vendor
-# profile, so vendor hardware keeps its own page and adds the section
-# itself when it runs the app.
+# An overlay: it is never a device's page, it adds its section to
+# whatever page the device binds to. A vendor model keeps its own page
+# and gains the tab, and a gateway carrying another app shows both.
 apiVersion: deviceprofiles.herder.io/v1alpha1
 kind: DeviceProfile
 metadata:
   name: oriel-home-ui
 spec:
   priority: 20
-  extends: baseline-tr181-ui
+  overlay: true
   deviceSelector:
     matchExpressions:
       - key: "dataModel:device"

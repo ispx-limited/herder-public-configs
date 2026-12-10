@@ -241,3 +241,13 @@ devices:
     productClass: Gateway
     dataModels: [device]
     protocols: [usp]
+  # A TR-181 gateway the operator has tagged as carrying the Oriel Home
+  # app: its page is the baseline's, with the app's tab added by the
+  # oriel-home-ui overlay.
+  - name: unknown-tr181-oriel-home
+    oui: "001122"
+    manufacturer: Acme
+    productClass: Gateway
+    dataModels: [device]
+    protocols: [cwmp, usp]
+    tags: [app:oriel-home]
