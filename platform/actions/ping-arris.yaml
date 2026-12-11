@@ -69,6 +69,10 @@ spec:
       enum: [IPv4, IPv6]
       default: IPv4
   config:
+    # Where this profile's results are, for the normalizer: the object
+    # the step collects. The profile selects one data model, so it is the
+    # one that knows.
+    root: "InternetGatewayDevice.IPPingDiagnostics."
     repetitions: "4"
     timeout_ms: "1000"
   steps:

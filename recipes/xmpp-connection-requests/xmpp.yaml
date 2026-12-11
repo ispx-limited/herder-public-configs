@@ -5,17 +5,19 @@
 # repository, rename it, set the config below, prove it on one device,
 # then enable it. See ../README.md.
 #
-# Two rules because the two device classes need opposite things from
-# the connection table, which is the whole reason this recipe exists:
-# a Grandstream ATA answers AddObject with 9005 and ships three fixed
-# instances, so a spare is claimed; a Sagemcom extender ships exactly
-# one and its firmware services only that one, so the incumbent's is
-# taken over. The script decides per device; the split here is only
-# about which credential store and resource name each family gets.
+# Two rules, one per data model: the XMPP object is the same shape
+# under Device. and InternetGatewayDevice., so they share the script and
+# each names its root in config. A mesh of one vendor is commonly both.
+#
+# What the script works out for itself is the state of the connection
+# table, not what the device is: a Grandstream ATA answers AddObject
+# with 9005 and ships three fixed instances, so a spare is claimed; a
+# Sagemcom extender ships exactly one and its firmware services only
+# that one, so the incumbent's is taken over.
 apiVersion: provisioning.herder.io/v1alpha1
 kind: ProvisioningRule
 metadata:
-  name: xmpp
+  name: xmpp-tr181
 spec:
   triggers:
     - first_contact
@@ -27,9 +29,14 @@ spec:
     matchExpressions:
       - key: "tag:xmpp"
         operator: Exists
+      # One rule per data model: the selector says which this is, and
+      # config.root is the root that goes with it.
+      - key: "dataModel:device"
+        operator: Exists
   desired:
     script: "xmpp.ts"
   config:
+    root: "Device."
     # The XMPP domain the CPE dials. Must be a NAME with an A record
     # the CPE can resolve, never an address: the CPE puts this in
     # XMPP.Connection.{i}.Domain and looks it up, and an IP literal
@@ -49,6 +56,35 @@ spec:
     #   port: "5222"
     # or they dial 443, the console, and sit at Status Disabled with
     # every wake answered service-unavailable.
+    portParam: ""
+    port: ""
+  priority: 50
+  enabled: false
+---
+# The same rule for gateways that manage over TR-098. Keep its config
+# the same as the one above, apart from root.
+apiVersion: provisioning.herder.io/v1alpha1
+kind: ProvisioningRule
+metadata:
+  name: xmpp-tr098
+spec:
+  triggers:
+    - first_contact
+    - boot
+    - periodic
+  deviceSelector:
+    matchExpressions:
+      - key: "tag:xmpp"
+        operator: Exists
+      - key: "dataModel:igd"
+        operator: Exists
+  desired:
+    script: "xmpp.ts"
+  config:
+    root: "InternetGatewayDevice."
+    domain: "CHANGE-ME.example.net"
+    acsJid: "acs@CHANGE-ME.example.net"
+    resource: "cpe"
     portParam: ""
     port: ""
   priority: 50

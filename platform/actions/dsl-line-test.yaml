@@ -26,6 +26,13 @@ spec:
       - key: "dataModel:device"
         operator: Exists
   timeout: 10m
+  config:
+    # Where this profile's results are, for the normalizer: the object
+    # the step collects. The profile selects one data model, so it is the
+    # one that knows.
+    root: "Device.DSL.Diagnostics.ADSLLineTest."
+    # The families spell the state leaf differently.
+    stateLeaf: DiagnosticsState
   steps:
     - name: line-test
       set:
@@ -54,6 +61,13 @@ spec:
       - key: "dataModel:igd"
         operator: Exists
   timeout: 10m
+  config:
+    # Where this profile's results are, for the normalizer: the object
+    # the step collects. The profile selects one data model, so it is the
+    # one that knows.
+    root: "InternetGatewayDevice.WANDevice.1.WANDSLDiagnostics."
+    # The families spell the state leaf differently.
+    stateLeaf: LoopDiagnosticsState
   steps:
     - name: line-test
       set:

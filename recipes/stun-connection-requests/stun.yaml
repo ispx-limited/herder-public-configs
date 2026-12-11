@@ -8,7 +8,7 @@
 apiVersion: provisioning.herder.io/v1alpha1
 kind: ProvisioningRule
 metadata:
-  name: stun
+  name: stun-tr181
 spec:
   triggers:
     - first_contact
@@ -20,9 +20,14 @@ spec:
     matchExpressions:
       - key: "tag:stun"
         operator: Exists
+      # One rule per data model: the selector says which this is, and
+      # config.root is the root that goes with it.
+      - key: "dataModel:device"
+        operator: Exists
   desired:
     script: "stun.ts"
   config:
+    root: "Device."
     # The address the CPE sends its STUN Binding Requests to: Herder's
     # stun role, on the ACS address. An IP literal or a name the CPE
     # can resolve; the Annex allows an empty value to mean the ACS
@@ -37,6 +42,34 @@ spec:
     # than the NAT's UDP timeout, or the binding closes between
     # keepalives and the next connection request is dropped: 30 to 180
     # seconds on consumer gateways, 300 on most carrier-grade NAT.
+    minKeepAlive: 30
+    maxKeepAlive: 120
+  priority: 50
+  enabled: false
+---
+# The same rule for gateways that manage over TR-098. Keep its config
+# the same as the one above, apart from root.
+apiVersion: provisioning.herder.io/v1alpha1
+kind: ProvisioningRule
+metadata:
+  name: stun-tr098
+spec:
+  triggers:
+    - first_contact
+    - boot
+    - periodic
+  deviceSelector:
+    matchExpressions:
+      - key: "tag:stun"
+        operator: Exists
+      - key: "dataModel:igd"
+        operator: Exists
+  desired:
+    script: "stun.ts"
+  config:
+    root: "InternetGatewayDevice."
+    stunServer: "CHANGE-ME"
+    port: 3478
     minKeepAlive: 30
     maxKeepAlive: 120
   priority: 50

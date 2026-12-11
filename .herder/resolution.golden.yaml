@@ -4563,7 +4563,7 @@ devices:
     enrichment:
       - baseline-experience-score(210)
       - generic-client-wifi(200)
-      - nokia-beacon-topology(150)
+      - nokia-beacon-topology-tr098(150)
       - device-addresses(100)
       - topology-identity(100)
       - tr098-hosts-only-topology(50)
@@ -5959,7 +5959,7 @@ devices:
     enrichment:
       - baseline-experience-score(210)
       - generic-client-wifi(200)
-      - nokia-beacon-topology(150)
+      - nokia-beacon-topology-tr098(150)
       - device-addresses(100)
       - topology-identity(100)
       - tr098-hosts-only-topology(50)
@@ -6683,7 +6683,7 @@ devices:
     enrichment:
       - baseline-experience-score(210)
       - generic-client-wifi(200)
-      - nokia-beacon-topology(150)
+      - nokia-beacon-topology-tr181(150)
       - device-addresses(100)
       - easymesh-topology-default(100)
       - topology-gateway(100)
@@ -7408,7 +7408,7 @@ devices:
     enrichment:
       - baseline-experience-score(210)
       - generic-client-wifi(200)
-      - nokia-beacon-topology(150)
+      - nokia-beacon-topology-tr181(150)
       - device-addresses(100)
       - easymesh-topology-default(100)
       - topology-gateway(100)

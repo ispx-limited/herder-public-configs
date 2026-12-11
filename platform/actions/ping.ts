@@ -1,9 +1,9 @@
 // Normalizer for the ping capability, both data model families.
 //
-// One file rather than one per family: the collected keys carry the
-// root, TR-098 spells the leaves identically under
-// InternetGatewayDevice.IPPingDiagnostics., and a second copy would
-// drift from this one the first time either changed.
+// One file rather than one per family: TR-098 spells the leaves
+// identically under InternetGatewayDevice.IPPingDiagnostics., and a
+// second copy would drift from this one the first time either changed.
+// Each profile names its own root in config.
 //
 // Response times are milliseconds per both specs. TR-181 also offers
 // microsecond "Detailed" variants; they are ignored because the
@@ -27,23 +27,12 @@ interface Result {
 
 const p = action.params;
 
-const ROOTS = [
-  "Device.IP.Diagnostics.IPPing.",
-  "InternetGatewayDevice.IPPingDiagnostics.",
-];
-let root = ROOTS[0];
-for (const r of ROOTS) {
-  let found = false;
-  for (const key of Object.keys(p)) {
-    if (key.indexOf(r) === 0) {
-      found = true;
-      break;
-    }
-  }
-  if (found) {
-    root = r;
-    break;
-  }
+// The root is the profile's, from its config: each profile selects one
+// data model and collects one object, so it names that object here
+// rather than this script working it out from the keys that came back.
+const root = String((ctx.config || {})["root"] ?? "");
+if (root === "") {
+  throw new Error("the profile's config names no root");
 }
 
 function num(v: string | undefined): number | null {

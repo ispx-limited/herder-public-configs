@@ -42,10 +42,14 @@
   // Beacon 2 manages over InternetGatewayDevice, a Beacon 3.1 over
   // Device). A rule that knew one root left the other fleet with no
   // account and, worse, with the incumbent's.
-  const root =
-    device.get("InternetGatewayDevice.DeviceInfo.SoftwareVersion") !== null
-      ? "InternetGatewayDevice."
-      : "Device.";
+  // Which root is the rule's: each rule selects one data model and
+  // names its root in config, so a mixed fleet is two rules sharing
+  // this script.
+  const root = ctx.configGet("root", "") as string;
+  if (root === "") {
+    provision.skip("the rule's config names no root");
+    return;
+  }
   const T = root + "XMPP.Connection.";
   const MS = root + "ManagementServer.";
 

@@ -43,6 +43,11 @@ spec:
       required: true
     - name: server
       description: DNS server to ask; blank uses the CPE's own
+  config:
+    # Where this profile's results are, for the normalizer: the object
+    # the step collects. The profile selects one data model, so it is the
+    # one that knows.
+    root: "Device.DNS.Diagnostics.NSLookupDiagnostics."
   steps:
     - name: lookup
       set:
@@ -93,6 +98,11 @@ spec:
       required: true
     - name: server
       description: DNS server to ask; blank uses the CPE's own
+  config:
+    # Where this profile's results are, for the normalizer: the object
+    # the step collects. The profile selects one data model, so it is the
+    # one that knows.
+    root: "InternetGatewayDevice.NSLookupDiagnostics."
   steps:
     - name: lookup
       set:

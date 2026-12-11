@@ -11,20 +11,12 @@ interface Result {
 }
 
 const p = action.params;
-const ROOTS = ["Device.SelfTestDiagnostics.", "InternetGatewayDevice.SelfTestDiagnostics."];
-let root = ROOTS[0];
-for (const r of ROOTS) {
-  let found = false;
-  for (const key of Object.keys(p)) {
-    if (key.indexOf(r) === 0) {
-      found = true;
-      break;
-    }
-  }
-  if (found) {
-    root = r;
-    break;
-  }
+// The root is the profile's, from its config: each profile selects one
+// data model and collects one object, so it names that object here
+// rather than this script working it out from the keys that came back.
+const root = String((ctx.config || {})["root"] ?? "");
+if (root === "") {
+  throw new Error("the profile's config names no root");
 }
 
 const out: Result = {

@@ -27,29 +27,19 @@ interface Result {
 
 const p = action.params;
 
-const CONFIGS: Array<{ root: string; hopPrefix: string }> = [
-  { root: "Device.IP.Diagnostics.TraceRoute.", hopPrefix: "RouteHops." },
-  { root: "InternetGatewayDevice.TraceRouteDiagnostics.", hopPrefix: "RouteHops." },
-];
-let cfg = CONFIGS[0];
-for (const c of CONFIGS) {
-  let found = false;
-  for (const key of Object.keys(p)) {
-    if (key.indexOf(c.root) === 0) {
-      found = true;
-      break;
-    }
-  }
-  if (found) {
-    cfg = c;
-    break;
-  }
+// The root is the profile's, from its config: each profile selects one
+// data model and collects one object, so it names that object here
+// rather than this script working it out from the keys that came back.
+const root = String((ctx.config || {})["root"] ?? "");
+if (root === "") {
+  throw new Error("the profile's config names no root");
 }
+const hopPrefix = "RouteHops.";
 
 // TR-098 prefixes the hop leaves with "Hop"; TR-181 does not. Both are
 // read so the one file serves both families.
 function hopLeaf(index: number, leaf: string): string | undefined {
-  const base = cfg.root + cfg.hopPrefix + index + ".";
+  const base = root + hopPrefix + index + ".";
   return p[base + leaf] ?? p[base + "Hop" + leaf];
 }
 
@@ -103,16 +93,16 @@ for (const h of hops) {
 // reports the time the whole test ran, fifteen seconds for a route
 // whose last hop answers in eight milliseconds when one hop on the way
 // times out three tries.
-const state = p[cfg.root + "DiagnosticsState"] ?? null;
+const state = p[root + "DiagnosticsState"] ?? null;
 const reached = state === "Complete" && hops.length > 0 && hops[hops.length - 1].rtt_ms.length > 0;
 
 const out: Result = {
   capability: action.capability,
   method: action.profile,
-  state: p[cfg.root + "DiagnosticsState"] ?? null,
+  state: p[root + "DiagnosticsState"] ?? null,
   host: action.inputs["host"] ?? "",
-  protocol: p[cfg.root + "ProtocolVersion"] ?? action.inputs["protocol"] ?? null,
-  response_time_ms: num(p[cfg.root + "ResponseTime"]),
+  protocol: p[root + "ProtocolVersion"] ?? action.inputs["protocol"] ?? null,
+  response_time_ms: num(p[root + "ResponseTime"]),
   destination_rtt_ms: reached ? Math.round(previous * 10) / 10 : null,
   largest_step_ms: largestStep === null ? null : Math.round(largestStep * 10) / 10,
   silent_hops: silent,

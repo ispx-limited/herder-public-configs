@@ -13,8 +13,8 @@ its NATed units this way on another ACS.
 ## What this writes
 
 Every parameter it may set on a subscriber's device, under
-`Device.ManagementServer.` or `InternetGatewayDevice.ManagementServer.`
-as the device's root is:
+`Device.ManagementServer.` or `InternetGatewayDevice.ManagementServer.`,
+whichever root the rule that matched names in its `config.root`:
 
 | Path | Value |
 | --- | --- |
