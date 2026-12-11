@@ -14,7 +14,37 @@ spec:
     matchExpressions:
       - key: "oui"
         operator: Exists
+      # Covered by cohort-tags-advisory below, with its own share.
+      - key: productClass
+        operator: NotIn
+        values: [FAST5280]
   desired:
     script: "cohort_tags.ts"
+  config:
+    canaryShare: 5
+  priority: 40
+  enabled: true
+---
+# A product under an open advisory puts half its cohort on the canary
+# ring, so the first remediation wave reaches enough of it to be worth
+# watching. In production this is the NOC pushing ring:canary onto the
+# affected serials when the advisory lands. The product is named here,
+# in the selector, and the share in config; the script is the same one.
+apiVersion: provisioning.herder.io/v1alpha1
+kind: ProvisioningRule
+metadata:
+  name: cohort-tags-advisory
+spec:
+  triggers:
+    - first_contact
+  deviceSelector:
+    matchExpressions:
+      - key: productClass
+        operator: In
+        values: [FAST5280]
+  desired:
+    script: "cohort_tags.ts"
+  config:
+    canaryShare: 50
   priority: 40
   enabled: true

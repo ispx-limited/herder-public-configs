@@ -32,11 +32,10 @@ function band(salt: string): number {
 }
 
 if (!device.hasTag("ring:canary") && !device.hasTag("ring:early") && !device.hasTag("ring:general")) {
-  // A product under an open advisory puts half its cohort on the canary
-  // ring, so the first remediation wave reaches enough of it to be worth
-  // watching. In production this is the NOC pushing ring:canary onto the
-  // affected serials when the advisory lands.
-  var canaryShare = device.model === "FAST5280" ? 50 : 5;
+  // The share of a rule's gateways that land on the canary ring is the
+  // rule's, read from its config. Which gateways a rule covers is its
+  // selector's; nothing here asks what the device is.
+  var canaryShare = ctx.configGet("canaryShare", 5) as number;
   var r = band("ring:");
   var ring = r < canaryShare ? "canary" : r < canaryShare + 25 ? "early" : "general";
   device.addTag("ring:" + ring);
