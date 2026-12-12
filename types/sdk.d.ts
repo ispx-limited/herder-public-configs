@@ -173,6 +173,18 @@ declare global {
     bulkDataCredential(): { username: string; password: string } | null;
 
     /**
+     * Where this device fetches a release of an app in the catalogue
+     * from: the build that applies to it, under a grant bound to it,
+     * the same link an app campaign puts in an install request. For a
+     * gateway that installs from an entry in its own software modules
+     * table, which the rule writes. A new link is minted on every
+     * call and lasts a day, so decide against what the device holds,
+     * not against the link. Null when no build of the release applies
+     * to the device, or the role delivers no app builds.
+     */
+    appDownloadURL(name: string, version: string): string | null;
+
+    /**
      * The credential the ACS authenticates a connection request with,
      * issued on first call and the same on every call after. A rule
      * writes it into `canonical.mgmt.connection_request_username` and
