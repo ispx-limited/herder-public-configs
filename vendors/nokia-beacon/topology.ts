@@ -72,12 +72,10 @@
     return undefined;
   }
 
-  // A Beacon reports under one root; the batch says which.
-  let tr098 = false;
-  for (const k in batch.params) {
-    if (k.indexOf("InternetGatewayDevice.") === 0) { tr098 = true; break; }
-  }
-  const R = tr098 ? "InternetGatewayDevice." : "Device.";
+  // A Beacon reports under one root, and which is the rule's: each of
+  // the two rules selects one data model and names its root in config.
+  const R = ctx.configGet("root", "Device.") as string;
+  const tr098 = R === "InternetGatewayDevice.";
   const DE = tr098 ? "InternetGatewayDevice.DataElements.Network." : "Device.WiFi.DataElements.Network.";
   const LAN = "InternetGatewayDevice.LANDevice.1.";
   const HOSTS = tr098 ? LAN + "Hosts.Host." : "Device.Hosts.Host.";

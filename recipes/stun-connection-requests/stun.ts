@@ -28,11 +28,13 @@
   }
 
   // TR-098 and TR-181 alike: the ManagementServer STUN leaves are the
-  // same under either root. The root is read off the device.
-  const root =
-    device.get("InternetGatewayDevice.DeviceInfo.SoftwareVersion") !== null
-      ? "InternetGatewayDevice."
-      : "Device.";
+  // same under either root. Which root is the rule's: each rule selects
+  // one data model and names its root in config.
+  const root = ctx.configGet("root", "") as string;
+  if (root === "") {
+    provision.skip("the rule's config names no root");
+    return;
+  }
   const MS = root + "ManagementServer.";
 
   device.set(MS + "STUNServerAddress", server);

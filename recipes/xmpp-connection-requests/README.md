@@ -32,7 +32,8 @@ instance the firmware has, which is the Sagemcom case below.
 The same script serves TR-098 and TR-181: the XMPP object is the same
 shape under `InternetGatewayDevice.` and `Device.`, and a vendor's mesh
 is commonly both (a Nokia Beacon 2 manages over the first, a Beacon 3.1
-over the second). The root is read off the device.
+over the second). There is one rule per data model, each selecting on
+it and naming its root in `config.root`.
 
 ## What you must supply
 

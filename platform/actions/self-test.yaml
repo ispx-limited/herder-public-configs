@@ -18,6 +18,11 @@ spec:
       - key: "dataModel:device"
         operator: Exists
   timeout: 5m
+  config:
+    # Where this profile's results are, for the normalizer: the object
+    # the step collects. The profile selects one data model, so it is the
+    # one that knows.
+    root: "Device.SelfTestDiagnostics."
   steps:
     - name: self-test
       set:
@@ -46,6 +51,11 @@ spec:
       - key: "dataModel:igd"
         operator: Exists
   timeout: 5m
+  config:
+    # Where this profile's results are, for the normalizer: the object
+    # the step collects. The profile selects one data model, so it is the
+    # one that knows.
+    root: "InternetGatewayDevice.SelfTestDiagnostics."
   steps:
     - name: self-test
       set:

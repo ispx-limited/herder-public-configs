@@ -72,10 +72,15 @@ spec:
 # one must emit the whole graph, and it runs on every batch either of
 # them would. Not on an agent, whose map is its controller's; the tag is
 # written by nokia-beacon-mesh-role.
+#
+# Two rules, one per data model a Beacon manages over (a Beacon 2 over
+# TR-098, a Beacon 3.1 over TR-181). Each selects its data model, lists
+# only that root's paths and names the root in config; they share the
+# script.
 apiVersion: telemetry.herder.io/v1alpha1
 kind: EnrichmentRule
 metadata:
-  name: nokia-beacon-topology
+  name: nokia-beacon-topology-tr181
 spec:
   priority: 150
   deviceSelector:
@@ -83,15 +88,12 @@ spec:
       - {key: "manufacturer", operator: In, values: ["ALCL"]}
       - {key: "productClass", operator: In, values: ["Beacon 2", "Beacon 3.1", "Beacon 4", "Beacon G6"]}
       - {key: "tag:mesh:agent", operator: DoesNotExist}
+      - {key: "dataModel:device", operator: Exists}
   triggerPaths:
     - "Device.WiFi.DataElements.Network.Device.*"
     - "Device.X_ALU-COM_BeaconInfo.Beacon.*"
     - "Device.WiFi.SSID.*"
     - "Device.Hosts.Host.*"
-    - "InternetGatewayDevice.DataElements.Network.Device.*"
-    - "InternetGatewayDevice.X_ALU-COM_BeaconInfo.Beacon.*"
-    - "InternetGatewayDevice.LANDevice.1.WLANConfiguration.*"
-    - "InternetGatewayDevice.LANDevice.1.Hosts.Host.*"
   changeHash:
     paths:
       - "Device.WiFi.DataElements.Network.Device.{i}.ID"
@@ -102,6 +104,37 @@ spec:
       - "Device.WiFi.SSID.{i}.Status"
       - "Device.Hosts.Host.{i}.PhysAddress"
       - "Device.Hosts.Host.{i}.Active"
+  coalesceWindow: 60s
+  config:
+    # The root this rule's Beacons report under. The selector above is
+    # what says so; the script reads it from here.
+    root: "Device."
+    # Data Elements SignalStrength is RCPI on the Beacons (0-220,
+    # dBm = raw/2 - 110). Set dbm for a firmware that reports dBm.
+    rssiEncoding: rcpi
+    includeInactiveHosts: false
+  script: topology.ts
+---
+# The same map for Beacons that manage over TR-098.
+apiVersion: telemetry.herder.io/v1alpha1
+kind: EnrichmentRule
+metadata:
+  name: nokia-beacon-topology-tr098
+spec:
+  priority: 150
+  deviceSelector:
+    matchExpressions:
+      - {key: "manufacturer", operator: In, values: ["ALCL"]}
+      - {key: "productClass", operator: In, values: ["Beacon 2", "Beacon 3.1", "Beacon 4", "Beacon G6"]}
+      - {key: "tag:mesh:agent", operator: DoesNotExist}
+      - {key: "dataModel:igd", operator: Exists}
+  triggerPaths:
+    - "InternetGatewayDevice.DataElements.Network.Device.*"
+    - "InternetGatewayDevice.X_ALU-COM_BeaconInfo.Beacon.*"
+    - "InternetGatewayDevice.LANDevice.1.WLANConfiguration.*"
+    - "InternetGatewayDevice.LANDevice.1.Hosts.Host.*"
+  changeHash:
+    paths:
       - "InternetGatewayDevice.DataElements.Network.Device.{i}.ID"
       - "InternetGatewayDevice.DataElements.Network.Device.{i}.Radio.{i}.BSS.{i}.STA.{i}.MACAddress"
       - "InternetGatewayDevice.X_ALU-COM_BeaconInfo.Beacon.{i}.MACAddress"
@@ -113,6 +146,9 @@ spec:
       - "InternetGatewayDevice.LANDevice.1.Hosts.Host.{i}.Active"
   coalesceWindow: 60s
   config:
+    # The root this rule's Beacons report under. The selector above is
+    # what says so; the script reads it from here.
+    root: "InternetGatewayDevice."
     # Data Elements SignalStrength is RCPI on the Beacons (0-220,
     # dBm = raw/2 - 110). Set dbm for a firmware that reports dBm.
     rssiEncoding: rcpi
