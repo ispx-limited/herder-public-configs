@@ -18,8 +18,9 @@ concept it gets a canonical name and the `x.` name retires.
 Onboarded families:
 
 - **arcadyan**: VRV9517, a TR-181 VDSL gateway that the baseline
-  mostly covers; adds the remote access account and an advisory for
-  CVE-2021-20090.
+  mostly covers; adds the remote access account, an advisory for
+  CVE-2021-20090, and a page without the RF neighbours panel this
+  firmware cannot fill.
 - **arris** — NVG578LX: X_0000C5 extensions, HNC mesh topology.
 - **grandstream** — GWN7062 (AP) and GWN7002 (router), standard TR-181;
   client signal banded from the radio rather than the AccessPoint index.

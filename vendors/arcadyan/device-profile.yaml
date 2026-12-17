@@ -1,0 +1,33 @@
+# Device UI profile for the Arcadyan VRV9517 (TR-181).
+#
+# The TR-181 baseline without the RF neighbours panel. Firmware
+# v6.00.18_build02 has no neighbour scan: NeighboringWiFiDiagnostic is
+# absent from a full walk of the tree (5450 parameters) and from a live
+# GetParameterNames of Device.WiFi. (449 parameters), no vendor tree
+# holds one under any other name, and the unit answers 9005 when asked
+# for it. A panel that can never fill teaches an operator to skip the
+# tab. Restore it here if a later build adds the object.
+apiVersion: deviceprofiles.herder.io/v1alpha1
+kind: DeviceProfile
+metadata:
+  name: arcadyan-vrv9517-ui
+spec:
+  priority: 50
+  extends: baseline-tr181-ui
+  deviceSelector:
+    matchExpressions:
+      - key: productClass
+        operator: In
+        values: [VRV9517]
+  sections:
+    - key: wifi
+      title: WiFi
+      icon: wifi
+      component: stack
+      config:
+        sections:
+          - key: wifi-radios
+            title: WiFi
+            component: module
+            config:
+              module: wifi

@@ -15,8 +15,10 @@ devices:
         - baseline-tr181(10/1)
         - dataelements-wifi-rf(1/1)
     deviceProfile:
-      name: baseline-tr181-ui
+      name: arcadyan-vrv9517-ui
+      decidedBy: priority
       candidates:
+        - arcadyan-vrv9517-ui(50/1)
         - baseline-tr181-ui(10/1)
     telemetry:
       profiles:
