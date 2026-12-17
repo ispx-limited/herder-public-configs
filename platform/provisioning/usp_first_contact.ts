@@ -12,8 +12,16 @@
 // does not exist in the schema"), which is why the mapping profile that
 // carries them is scoped to CWMP.
 
-device.set("canonical.wifi.radio.1.enable", true);
-device.set("canonical.wifi.radio.2.enable", true);
+// Only the radios the agent has. A gateway with no WiFi, or with one
+// band, has nothing at the other slot, and a write there fails every
+// time the rule runs. Both reads go out in one round trip, and a slot
+// the agent does not have reads back null.
+for (const slot of [1, 2]) {
+  const path = "canonical.wifi.radio." + slot + ".enable";
+  if (device.fetch(path) != null) {
+    device.set(path, true);
+  }
+}
 
 device.addTag("discovered");
 device.removeTag("undiscovered");
