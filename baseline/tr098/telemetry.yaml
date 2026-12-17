@@ -205,6 +205,11 @@ spec:
       interval: 900
     - path: "InternetGatewayDevice.WANDevice.{i}.WANConnectionDevice.{i}.WANPPPConnection.{i}.ConnectionType"
       interval: 3600
+    # Names the connection in the IP interfaces table (addressing.ts).
+    - path: "InternetGatewayDevice.WANDevice.{i}.WANConnectionDevice.{i}.WANPPPConnection.{i}.Name"
+      interval: 3600
+    - path: "InternetGatewayDevice.WANDevice.{i}.WANConnectionDevice.{i}.WANIPConnection.{i}.Name"
+      interval: 3600
     - path: "InternetGatewayDevice.WANDevice.{i}.WANConnectionDevice.{i}.WANPPPConnection.{i}.Uptime"
       interval: 900
     - path: "InternetGatewayDevice.WANDevice.{i}.WANConnectionDevice.{i}.WANPPPConnection.{i}.LastConnectionError"
@@ -373,6 +378,32 @@ spec:
       interval: 0
     - path: "InternetGatewayDevice.LANDevice.{i}.LANEthernetInterfaceConfig.{i}.MACAddress"
       interval: 0
+    # --- The LAN's addressing and DHCP server ---
+    # A LANDevice is the bridge: its ports and WLANs share these
+    # addresses, which addressing.ts (interfaces.yaml) reports per port
+    # and per radio. Configuration, read hourly.
+    - path: "InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.IPInterface.{i}.Enable"
+      interval: 3600
+    - path: "InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.IPInterface.{i}.IPInterfaceIPAddress"
+      interval: 3600
+    - path: "InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.IPInterface.{i}.IPInterfaceSubnetMask"
+      interval: 3600
+    - path: "InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.DHCPServerEnable"
+      interval: 3600
+    - path: "InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.MinAddress"
+      interval: 3600
+    - path: "InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.MaxAddress"
+      interval: 3600
+    - path: "InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.SubnetMask"
+      interval: 3600
+    - path: "InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.IPRouters"
+      interval: 3600
+    - path: "InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.DNSServers"
+      interval: 3600
+    - path: "InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.DomainName"
+      interval: 3600
+    - path: "InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.DHCPLeaseTime"
+      interval: 3600
     - path: "InternetGatewayDevice.LANDevice.{i}.LANEthernetInterfaceConfig.{i}.MaxBitRate"
       interval: 3600
     - path: "InternetGatewayDevice.LANDevice.{i}.LANEthernetInterfaceConfig.{i}.DuplexMode"

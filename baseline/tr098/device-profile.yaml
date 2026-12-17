@@ -44,16 +44,37 @@ spec:
             fields:
               - {label: Link status, canonical: canonical.interface.wan.status}
               - {label: Access type, canonical: canonical.interface.wan.type}
+              - {label: Mode, canonical: canonical.interface.wan.mode}
               - {label: WAN IP address, canonical: canonical.interface.wan.ip_address}
+              - {label: WAN IPv6 address, canonical: canonical.interface.wan.ipv6_address}
+              - {label: Delegated prefix, canonical: canonical.interface.wan.ipv6_prefix}
               - {label: Connection uptime, canonical: canonical.interface.wan.uptime, format: duration}
           - title: Management
             fields:
               - {label: Connection request URL, canonical: canonical.mgmt.connection_request_url}
               - {label: Inform interval, canonical: canonical.mgmt.periodic_inform_interval, format: seconds}
+    # The faceplate, then the addressing behind it: which interface
+    # carries which address and what each bridge carries.
     - key: interfaces
       title: Interfaces
       icon: ethernet-port
-      component: ports
+      component: stack
+      config:
+        sections:
+          - key: interfaces-ports
+            title: Interfaces
+            component: ports
+          - key: ip-interfaces
+            title: IP interfaces
+            component: module
+            config:
+              module: ip-interfaces
+    - key: dhcp-server
+      title: DHCP server
+      icon: server
+      component: module
+      config:
+        module: dhcp-server
     # The radios and the air they run in, on one page: a channel is only
     # a good choice against what else is on it, and the neighbour scan is
     # the only thing that says what else is there.

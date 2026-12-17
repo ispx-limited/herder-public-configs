@@ -85,96 +85,180 @@ spec:
     - canonical: canonical.interface.wan.bytes_received
       valueType: unsignedint
       devicePath: InternetGatewayDevice.WANDevice.1.WANCommonInterfaceConfig.TotalBytesReceived
-    # The WAN connection instance is found, not assumed.
-    #
-    # WANIPConnection.1 is the obvious guess and it is wrong on real
-    # hardware: a live NVG578LX carries its IPv4 service on instance 2
-    # and stuffs IPv6 into instance 500, so the address and the uptime
-    # on its device page were blank while every field beside them
-    # resolved. Nothing in TR-098 promises instance 1, and a gateway
-    # that renumbers after a WAN reconfiguration would break the same
-    # way.
-    #
-    # ConnectionType is the discriminator because it is the one value
-    # spelled identically across the fleet: every WANIPConnection on
-    # every device here reports IP_Routed, where ConnectionStatus is
-    # "Connected" on some firmware and "connected" on others and an
-    # exact match cannot serve both. The lowest matching instance wins,
-    # which is the IPv4 service connection on the hardware that
-    # numbers past 1, and fallbackIndex keeps instance 1 for anything
-    # that reports no ConnectionType at all.
+    # The WAN connection is found by addressing.ts, not by instance
+    # number. A live NVG578LX carries its IPv4 service on
+    # WANIPConnection.2 and its IPv6 address on .500, and a PPPoE gateway
+    # has no WANIPConnection carrying the service at all: the rule these
+    # entries replace read only WANIPConnection instances whose
+    # ConnectionType was IP_Routed, so a PPPoE gateway showed no WAN
+    # address and one with both kinds showed the IP connection's address
+    # beside a PPP session. The script picks the connected connection
+    # holding an IPv4 address, a PPP session first; see its header.
     - canonical: canonical.interface.wan.ip_address
+      type: computed
       valueType: string
-      instanceAlias:
-        object: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.
-        matchBy: ConnectionType
-        matchValue: IP_Routed
-        fallbackIndex: 1
-      pathTemplate: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.{index}.ExternalIPAddress
+      computation: &addressing
+        script: addressing.ts
+        output: canonical.interface.wan.ip_address
+        inputs:
+          - InternetGatewayDevice.WANDevice.*
+          - InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.*
+          - InternetGatewayDevice.LANDevice.1.LANEthernetInterfaceConfig.*
+          - InternetGatewayDevice.LANDevice.1.WLANConfiguration.*
+    # Seconds the connection has been up.
     - canonical: canonical.interface.wan.uptime
+      type: computed
       valueType: unsignedint
-      instanceAlias:
-        object: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.
-        matchBy: ConnectionType
-        matchValue: IP_Routed
-        fallbackIndex: 1
-      pathTemplate: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.{index}.Uptime
-    # The rest of the connection, behind the same alias so the fields of
-    # one read describe one connection.
-    #
-    # A PPPoE service lives under WANPPPConnection, which has a
-    # different parameter set (no AddressingType, SubnetMask or
-    # DefaultGateway) and cannot share these entries. A PPPoE TR-098
-    # fleet binds these canonicals to WANPPPConnection in a table of its
-    # own. TR-098 has no standard IPv6 parameter on the WAN connection,
-    # so no IPv6 canonical is declared.
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.uptime
+    # Connected or Disconnected, as the connection reports it.
     - canonical: canonical.interface.wan.connection_status
+      type: computed
       valueType: string
-      instanceAlias:
-        object: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.
-        matchBy: ConnectionType
-        matchValue: IP_Routed
-        fallbackIndex: 1
-      pathTemplate: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.{index}.ConnectionStatus
-    # DHCP or Static.
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.connection_status
+    # DHCP or Static on an IP connection; a PPP session has none.
     - canonical: canonical.interface.wan.addressing_type
+      type: computed
       valueType: string
-      instanceAlias:
-        object: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.
-        matchBy: ConnectionType
-        matchValue: IP_Routed
-        fallbackIndex: 1
-      pathTemplate: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.{index}.AddressingType
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.addressing_type
     - canonical: canonical.interface.wan.subnet_mask
+      type: computed
       valueType: string
-      instanceAlias:
-        object: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.
-        matchBy: ConnectionType
-        matchValue: IP_Routed
-        fallbackIndex: 1
-      pathTemplate: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.{index}.SubnetMask
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.subnet_mask
     - canonical: canonical.interface.wan.default_gateway
+      type: computed
       valueType: string
-      instanceAlias:
-        object: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.
-        matchBy: ConnectionType
-        matchValue: IP_Routed
-        fallbackIndex: 1
-      pathTemplate: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.{index}.DefaultGateway
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.default_gateway
     # A comma-separated list, as the CPE reports it.
     - canonical: canonical.interface.wan.dns_servers
+      type: computed
       valueType: string
-      instanceAlias:
-        object: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.
-        matchBy: ConnectionType
-        matchValue: IP_Routed
-        fallbackIndex: 1
-      pathTemplate: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.{index}.DNSServers
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.dns_servers
     - canonical: canonical.interface.wan.mac
+      type: computed
       valueType: string
-      instanceAlias:
-        object: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.
-        matchBy: ConnectionType
-        matchValue: IP_Routed
-        fallbackIndex: 1
-      pathTemplate: InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.{index}.MACAddress
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.mac
+    # Addressing that only a walk can answer: the WAN's mode and IPv6
+    # address, the address each LAN port and radio is reached on, and
+    # the table of IP interfaces. Each is a computed entry over
+    # addressing.ts, run when it is read, over what the device has
+    # stored under these inputs. TR-098 has no delegated prefix, so
+    # canonical.interface.wan.ipv6_prefix is left to vendor tables
+    # (vendors/arris/addressing.yaml for the NVG).
+    #
+    # PPPoE when the service runs over a WANPPPConnection, otherwise the
+    # WANIPConnection's AddressingType: DHCP or Static.
+    - canonical: canonical.interface.wan.mode
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.mode
+    # A WAN connection whose external address is a global IPv6 one.
+    # Empty when the gateway reports connections and none is.
+    - canonical: canonical.interface.wan.ipv6_address
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.ipv6_address
+    - canonical: canonical.interface.lan.{i}.ip_address
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.interface.lan.{i}.ip_address
+    - canonical: canonical.wifi.radio.{i}.ip_address
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.wifi.radio.{i}.ip_address
+    - canonical: canonical.ip.interface.{i}.name
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.name
+    - canonical: canonical.ip.interface.{i}.role
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.role
+    - canonical: canonical.ip.interface.{i}.status
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.status
+    - canonical: canonical.ip.interface.{i}.addressing
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.addressing
+    - canonical: canonical.ip.interface.{i}.ipv4_address
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.ipv4_address
+    - canonical: canonical.ip.interface.{i}.ipv6_address
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.ipv6_address
+    - canonical: canonical.ip.interface.{i}.ipv6_prefix
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.ipv6_prefix
+    - canonical: canonical.ip.interface.{i}.members
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.members
+    # The DHCP server, one pool per LANDevice, which on TR-098 is the
+    # bridge it serves.
+    - canonical: canonical.dhcp.server.pool.{i}.enable
+      valueType: boolean
+      devicePath: InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.DHCPServerEnable
+    - canonical: canonical.dhcp.server.pool.{i}.min_address
+      valueType: string
+      devicePath: InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.MinAddress
+    - canonical: canonical.dhcp.server.pool.{i}.max_address
+      valueType: string
+      devicePath: InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.MaxAddress
+    - canonical: canonical.dhcp.server.pool.{i}.subnet_mask
+      valueType: string
+      devicePath: InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.SubnetMask
+    - canonical: canonical.dhcp.server.pool.{i}.gateway
+      valueType: string
+      devicePath: InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.IPRouters
+    - canonical: canonical.dhcp.server.pool.{i}.dns_servers
+      valueType: string
+      devicePath: InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.DNSServers
+    - canonical: canonical.dhcp.server.pool.{i}.domain_name
+      valueType: string
+      devicePath: InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.DomainName
+    # Seconds; -1 is an infinite lease.
+    - canonical: canonical.dhcp.server.pool.{i}.lease_time
+      valueType: int
+      devicePath: InternetGatewayDevice.LANDevice.{i}.LANHostConfigManagement.DHCPLeaseTime

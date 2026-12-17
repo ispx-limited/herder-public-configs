@@ -1,0 +1,43 @@
+# The gateway's DHCPv4 server: whether it runs and each address pool.
+# Read-only. TR-181 reports pools under Device.DHCPv4.Server.Pool, TR-098
+# one per LANDevice; both map to canonical.dhcp.server.* in the data
+# model's interfaces.yaml.
+apiVersion: modules.herder.io/v1alpha1
+kind: ServiceModule
+metadata:
+  name: dhcp-server
+spec:
+  description: DHCPv4 address pools
+  fields:
+    - name: enabled
+      canonical: canonical.dhcp.server.pool.{i}.enable
+      type: bool
+    - name: status
+      canonical: canonical.dhcp.server.pool.{i}.status
+      type: string
+    - name: interface
+      canonical: canonical.dhcp.server.pool.{i}.interface
+      type: string
+    - name: range_start
+      canonical: canonical.dhcp.server.pool.{i}.min_address
+      type: string
+    - name: range_end
+      canonical: canonical.dhcp.server.pool.{i}.max_address
+      type: string
+    - name: subnet_mask
+      canonical: canonical.dhcp.server.pool.{i}.subnet_mask
+      type: string
+    - name: gateway
+      canonical: canonical.dhcp.server.pool.{i}.gateway
+      type: string
+    - name: dns_servers
+      canonical: canonical.dhcp.server.pool.{i}.dns_servers
+      type: string
+    - name: domain_name
+      canonical: canonical.dhcp.server.pool.{i}.domain_name
+      type: string
+    - name: lease_time
+      canonical: canonical.dhcp.server.pool.{i}.lease_time
+      type: int
+      unit: s
+      description: -1 is an infinite lease.

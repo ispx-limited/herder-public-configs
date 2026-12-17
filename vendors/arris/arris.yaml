@@ -32,6 +32,10 @@ spec:
     # Channel width under the vendor prefix; TR-098 has no standard one.
     - wifi-arris
     - interfaces-tr098
+    # The delegated IPv6 prefix, under the vendor X_0000C5_ subtree of
+    # the WAN connection; TR-098 has no standard one. After
+    # interfaces-tr098 so it is the entry that wins.
+    - addressing-arris
     - voice-tr104
     # Neighbour scan under the vendor X_0000C5_ subtree. Binding it here
     # is what gives an NVG the wifi_scan capability: the action sets

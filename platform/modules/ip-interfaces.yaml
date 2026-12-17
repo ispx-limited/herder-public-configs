@@ -1,0 +1,41 @@
+# The device's IP interfaces: one row per interface, what it is called,
+# whether it is the uplink or a LAN bridge, its addresses, and what it
+# carries (a bridge's Ethernet ports and SSIDs). Read-only.
+#
+# Every field is a computed canonical, answered when it is read by the
+# data model's addressing.ts (baseline/tr181, baseline/tr098). Which
+# interface is the WAN and which bridge a port belongs to is decided
+# there, so a vendor that differs overrides the mapping, not this file.
+apiVersion: modules.herder.io/v1alpha1
+kind: ServiceModule
+metadata:
+  name: ip-interfaces
+spec:
+  description: Addresses and bridge members
+  fields:
+    - name: name
+      canonical: canonical.ip.interface.{i}.name
+      type: string
+    - name: role
+      canonical: canonical.ip.interface.{i}.role
+      type: string
+      description: Uplink is the interface the device reaches the internet or its gateway through.
+    - name: status
+      canonical: canonical.ip.interface.{i}.status
+      type: string
+    - name: addressing
+      canonical: canonical.ip.interface.{i}.addressing
+      type: string
+    - name: ipv4_address
+      canonical: canonical.ip.interface.{i}.ipv4_address
+      type: string
+    - name: ipv6_address
+      canonical: canonical.ip.interface.{i}.ipv6_address
+      type: string
+    - name: ipv6_prefix
+      canonical: canonical.ip.interface.{i}.ipv6_prefix
+      type: string
+    - name: members
+      canonical: canonical.ip.interface.{i}.members
+      type: string
+      description: Ports and SSIDs bridged into the interface.

@@ -113,3 +113,12 @@ spec:
             fields:
               - {label: Connection request URL, canonical: canonical.mgmt.connection_request_url}
               - {label: Inform interval, canonical: canonical.mgmt.periodic_inform_interval, format: seconds}
+    # What the unit holds from the gateway above it and what its bridge
+    # carries, read from the interfaces themselves rather than through
+    # the gateway-shaped aliases above.
+    - key: addressing
+      title: Addressing
+      icon: network
+      component: module
+      config:
+        module: ip-interfaces

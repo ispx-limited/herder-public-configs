@@ -5,44 +5,18 @@
 # northbound if they are written out here (same declared-instances rule
 # as the WiFi tables; see the note in mappings.yaml).
 #
-# The WAN rows find their instance rather than assuming it; the LAN
-# rows below still assume the common residential layout, where the
-# first ethernet interface is the uplink and the rest are switch ports.
-# A vendor whose port ordering differs overrides this table at a
-# higher-priority profile, which is the intended shape for all vendor
-# knowledge.
+# The WAN rows find their instance rather than assuming it: the
+# physical uplink is the Ethernet interface reporting Upstream true, and
+# the WAN IP interface is chosen by addressing.ts. LAN ports are the
+# Ethernet interfaces reporting Upstream false. A vendor whose hardware
+# differs overrides the entries at a higher-priority profile, which is
+# the intended shape for all vendor knowledge.
 apiVersion: mapping.herder.io/v1alpha1
 kind: MappingTable
 metadata:
   name: interfaces-tr181
 spec:
   mappings:
-    # The WAN is found, not assumed. TR-181 promises nothing about
-    # instance numbering, and a GPON ONT in PPPoE routed mode proves it:
-    # on a TP-Link XC220-G3, Device.IP.Interface.1 is the 192.168.1.1/24
-    # LAN bridge and the uplink is instance 6 on one unit and 8 on the
-    # next, so the device page showed the LAN bridge as a WAN with no
-    # link while the PPP session was up. A static index is wrong on
-    # half the fleet and a per-model override on the other half.
-    #
-    # The physical uplink is the ethernet interface that reports
-    # Upstream true, the flag TR-181 defines for exactly this. The WAN
-    # IP interface is the one whose address is a /32 host route, which
-    # is what a PPP session hands out where a LAN bridge carries a /24
-    # and a management VLAN a /16. Both comparisons are exact, so this
-    # file loads on every release. Matching LowerLayers on the
-    # Device.PPP. prefix says the same thing more directly and is the
-    # intended form once every supported release understands
-    # matchType: Prefix (Herder 0.9 and later). fallbackIndex 1 keeps
-    # today's behaviour on gateways that report no match.
-    - canonical: canonical.interface.wan.status
-      valueType: string
-      instanceAlias:
-        object: Device.IP.Interface.
-        matchBy: IPv4Address.1.SubnetMask
-        matchValue: 255.255.255.255
-        fallbackIndex: 1
-      pathTemplate: Device.IP.Interface.{index}.Status
     - canonical: canonical.interface.wan.mac
       valueType: string
       instanceAlias:
@@ -70,60 +44,6 @@ spec:
         matchType: Boolean
         fallbackIndex: 1
       pathTemplate: Device.Ethernet.Interface.{index}.Stats.BytesReceived
-    - canonical: canonical.interface.wan.ip_address
-      valueType: string
-      instanceAlias:
-        object: Device.IP.Interface.
-        matchBy: IPv4Address.1.SubnetMask
-        matchValue: 255.255.255.255
-        fallbackIndex: 1
-      pathTemplate: Device.IP.Interface.{index}.IPv4Address.1.IPAddress
-    # The rest of the connection, behind the same alias as the address
-    # so the fields of one read describe one connection.
-    #
-    # TR-181 has one state for the IP interface where TR-098 separates
-    # the physical link from the connection over it, so
-    # connection_status reads the same parameter as status. It is
-    # declared so that a consumer asking whether the connection is up
-    # gets an answer on either data model. The vocabularies differ: Up
-    # and Down here, Connected and Disconnected on TR-098.
-    - canonical: canonical.interface.wan.connection_status
-      valueType: string
-      instanceAlias:
-        object: Device.IP.Interface.
-        matchBy: IPv4Address.1.SubnetMask
-        matchValue: 255.255.255.255
-        fallbackIndex: 1
-      pathTemplate: Device.IP.Interface.{index}.Status
-    # DHCP, Static, or IPCP for an address a PPP session assigned.
-    - canonical: canonical.interface.wan.addressing_type
-      valueType: string
-      instanceAlias:
-        object: Device.IP.Interface.
-        matchBy: IPv4Address.1.SubnetMask
-        matchValue: 255.255.255.255
-        fallbackIndex: 1
-      pathTemplate: Device.IP.Interface.{index}.IPv4Address.1.AddressingType
-    - canonical: canonical.interface.wan.subnet_mask
-      valueType: string
-      instanceAlias:
-        object: Device.IP.Interface.
-        matchBy: IPv4Address.1.SubnetMask
-        matchValue: 255.255.255.255
-        fallbackIndex: 1
-      pathTemplate: Device.IP.Interface.{index}.IPv4Address.1.SubnetMask
-    # LastChange counts seconds since the interface entered its current
-    # state, which is the connection's uptime while the status is Up and
-    # the length of the outage while it is not. Read it beside
-    # connection_status.
-    - canonical: canonical.interface.wan.uptime
-      valueType: unsignedint
-      instanceAlias:
-        object: Device.IP.Interface.
-        matchBy: IPv4Address.1.SubnetMask
-        matchValue: 255.255.255.255
-        fallbackIndex: 1
-      pathTemplate: Device.IP.Interface.{index}.LastChange
     # Deliberately absent, because the standard parameter cannot be
     # addressed without guessing an instance, and a wrong value is worse
     # than an unresolved one:
@@ -140,11 +60,209 @@ spec:
     #   (DHCPv4.Client.{i}.DNSServers, PPP.Interface.{i}.IPCP.DNSServers)
     #   have the same indexing problem as IPRouters.
     #
-    #   An IPv6 address or prefix. They live two instance levels down,
-    #   Device.IP.Interface.{i}.IPv6Address.{i}, and the first address
-    #   of a WAN interface is commonly its link-local one.
-    #
     # A vendor table that knows its hardware's layout maps them.
+    #
+    # Addressing that only a walk can answer: the WAN's mode, its IPv6
+    # address and delegated prefix, the address each LAN port and radio
+    # is reached on, and the table of IP interfaces. Each is a computed
+    # entry over addressing.ts, run when it is read, over everything the
+    # device has stored under these inputs. The script says how the
+    # WAN is chosen and how a port is related to its bridge; a vendor
+    # whose hardware differs overrides the entry with its own script.
+    #
+    # The WAN IP interface is found by addressing.ts, not by instance
+    # number or address shape. TR-181 promises nothing about numbering:
+    # a TP-Link XC220-G3 carries its PPP session on Interface 6 on one
+    # unit and 8 on the next. The rule these entries replace looked for
+    # a /32, the shape a PPP session has, and fell back to Interface 1,
+    # which on a DHCP gateway is the LAN bridge: a Sagemcom FAST5598
+    # showed 192.168.1.1 as its WAN address while the uplink held a
+    # routed /18 on Interface 2. The script follows the default route,
+    # then a live PPP session, then a live DHCP interface that is not a
+    # bridge; see its header.
+    - canonical: canonical.interface.wan.status
+      type: computed
+      valueType: string
+      computation: &addressing
+        script: addressing.ts
+        output: canonical.interface.wan.status
+        inputs:
+          - Device.IP.Interface.*
+          - Device.Ethernet.Link.*
+          - Device.Ethernet.VLANTermination.*
+          - Device.PPP.Interface.*
+          - Device.Bridging.Bridge.*
+          - Device.Ethernet.Interface.*
+          - Device.WiFi.SSID.*
+          - Device.WiFi.Radio.*
+          - Device.Routing.Router.*
+          - Device.DHCPv4.Server.Pool.*
+    # TR-181 has one state for the IP interface where TR-098 separates
+    # the physical link from the connection over it, so the connection
+    # status is the same value. The vocabularies differ: Up and Down
+    # here, Connected and Disconnected on TR-098.
+    - canonical: canonical.interface.wan.connection_status
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.connection_status
+    - canonical: canonical.interface.wan.ip_address
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.ip_address
+    - canonical: canonical.interface.wan.subnet_mask
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.subnet_mask
+    # DHCP, Static, or IPCP for an address a PPP session assigned.
+    - canonical: canonical.interface.wan.addressing_type
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.addressing_type
+    # Seconds in the current state (LastChange): the connection's uptime
+    # while it is up, the length of the outage while it is not.
+    - canonical: canonical.interface.wan.uptime
+      type: computed
+      valueType: unsignedint
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.uptime
+    # PPPoE when the WAN sits on a PPP session, otherwise its IPv4
+    # AddressingType: DHCP or Static.
+    - canonical: canonical.interface.wan.mode
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.mode
+    # Global addresses only: link-local and unique local are not the
+    # subscriber's internet address. Empty when the WAN reports IPv6
+    # rows and none is global.
+    - canonical: canonical.interface.wan.ipv6_address
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.ipv6_address
+    # The prefix delegated to the gateway (IPv6Prefix with Origin
+    # PrefixDelegation), as prefix/length.
+    - canonical: canonical.interface.wan.ipv6_prefix
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.interface.wan.ipv6_prefix
+    # The IPv4 address, as address/length, of the bridge or interface
+    # each LAN port is part of. Positions are the LAN port set above.
+    - canonical: canonical.interface.lan.{i}.ip_address
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.interface.lan.{i}.ip_address
+    # The same for each radio, through its SSIDs. A radio carrying the
+    # home network and a guest network lists both bridges' addresses.
+    - canonical: canonical.wifi.radio.{i}.ip_address
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.wifi.radio.{i}.ip_address
+    # One row per IP interface of type Normal, in instance order: what
+    # it is called, its addresses, and what it carries (a bridge's ports
+    # and SSIDs, or the link below a routed interface).
+    - canonical: canonical.ip.interface.{i}.name
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.name
+    - canonical: canonical.ip.interface.{i}.role
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.role
+    - canonical: canonical.ip.interface.{i}.status
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.status
+    - canonical: canonical.ip.interface.{i}.addressing
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.addressing
+    - canonical: canonical.ip.interface.{i}.ipv4_address
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.ipv4_address
+    - canonical: canonical.ip.interface.{i}.ipv6_address
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.ipv6_address
+    - canonical: canonical.ip.interface.{i}.ipv6_prefix
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.ipv6_prefix
+    - canonical: canonical.ip.interface.{i}.members
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.ip.interface.{i}.members
+    # The DHCPv4 server: whether it runs, and each address pool as the
+    # device reports it. Instances are the device's own.
+    - canonical: canonical.dhcp.server.pool.{i}.enable
+      valueType: boolean
+      devicePath: Device.DHCPv4.Server.Pool.{i}.Enable
+    - canonical: canonical.dhcp.server.pool.{i}.status
+      valueType: string
+      devicePath: Device.DHCPv4.Server.Pool.{i}.Status
+    # The interface a pool serves, by name rather than object path.
+    - canonical: canonical.dhcp.server.pool.{i}.interface
+      type: computed
+      valueType: string
+      computation:
+        <<: *addressing
+        output: canonical.dhcp.server.pool.{i}.interface
+    - canonical: canonical.dhcp.server.pool.{i}.min_address
+      valueType: string
+      devicePath: Device.DHCPv4.Server.Pool.{i}.MinAddress
+    - canonical: canonical.dhcp.server.pool.{i}.max_address
+      valueType: string
+      devicePath: Device.DHCPv4.Server.Pool.{i}.MaxAddress
+    - canonical: canonical.dhcp.server.pool.{i}.subnet_mask
+      valueType: string
+      devicePath: Device.DHCPv4.Server.Pool.{i}.SubnetMask
+    - canonical: canonical.dhcp.server.pool.{i}.gateway
+      valueType: string
+      devicePath: Device.DHCPv4.Server.Pool.{i}.IPRouters
+    - canonical: canonical.dhcp.server.pool.{i}.dns_servers
+      valueType: string
+      devicePath: Device.DHCPv4.Server.Pool.{i}.DNSServers
+    - canonical: canonical.dhcp.server.pool.{i}.domain_name
+      valueType: string
+      devicePath: Device.DHCPv4.Server.Pool.{i}.DomainName
+    # Seconds; -1 is an infinite lease.
+    - canonical: canonical.dhcp.server.pool.{i}.lease_time
+      valueType: int
+      devicePath: Device.DHCPv4.Server.Pool.{i}.LeaseTime
     # LAN ports are the Ethernet interfaces whose Upstream flag is
     # false, in instance order, however many the device has and
     # wherever its uplink sits. TR-181 defines the flag for exactly this

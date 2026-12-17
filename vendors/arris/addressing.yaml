@@ -1,0 +1,45 @@
+# The NVG's delegated IPv6 prefix.
+#
+# TR-098 has no prefix object. This firmware keeps what DHCPv6 delegated
+# under each WAN connection, at
+# WANIPConnection.{i}.X_0000C5_IPv6Prefix.{i}.Prefix, alongside the
+# connection's own X_0000C5_IPv6Address table. Which connection carries
+# it varies (an NVG578LX keeps its IPv6 on WANIPConnection.500), so the
+# script reads every connection rather than naming one.
+apiVersion: mapping.herder.io/v1alpha1
+kind: MappingTable
+metadata:
+  name: addressing-arris
+spec:
+  mappings:
+    - canonical: canonical.interface.wan.ipv6_prefix
+      type: computed
+      valueType: string
+      computation:
+        script: ipv6-prefix.ts
+        output: canonical.interface.wan.ipv6_prefix
+        inputs:
+          - InternetGatewayDevice.WANDevice.*
+---
+# Collection for addressing-arris: the delegated prefixes and their
+# state, read hourly. Bisect and the availability cache keep a firmware
+# without the subtree from poisoning the batch.
+apiVersion: telemetry.herder.io/v1alpha1
+kind: TelemetryProfile
+metadata:
+  name: arris-ipv6-tr098
+spec:
+  priority: 50
+  deviceSelector:
+    matchExpressions:
+      - key: manufacturer
+        operator: In
+        values: [Arris, ARRIS]
+      - key: productClass
+        operator: In
+        values: [NVG578LX, NVG578LX1, NVG448BQ, NVG468MQ, NVG589, NVG599]
+  parameters:
+    - path: "InternetGatewayDevice.WANDevice.{i}.WANConnectionDevice.{i}.WANIPConnection.{i}.X_0000C5_IPv6Prefix.{i}.Prefix"
+      interval: 3600
+    - path: "InternetGatewayDevice.WANDevice.{i}.WANConnectionDevice.{i}.WANIPConnection.{i}.X_0000C5_IPv6Prefix.{i}.Status"
+      interval: 3600

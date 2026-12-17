@@ -56,7 +56,10 @@ spec:
           - title: WAN
             fields:
               - {label: Link status, canonical: canonical.interface.wan.status}
+              - {label: Mode, canonical: canonical.interface.wan.mode}
               - {label: WAN IP address, canonical: canonical.interface.wan.ip_address}
+              - {label: WAN IPv6 address, canonical: canonical.interface.wan.ipv6_address}
+              - {label: Delegated prefix, canonical: canonical.interface.wan.ipv6_prefix}
               - {label: WAN MAC, canonical: canonical.interface.wan.mac}
           - title: Management
             fields:
@@ -127,3 +130,12 @@ spec:
             fields:
               - {label: Connection request URL, canonical: canonical.mgmt.connection_request_url}
               - {label: Inform interval, canonical: canonical.mgmt.periodic_inform_interval, format: seconds}
+    # What the unit holds from the gateway above it and what its bridge
+    # carries. Unlike the WAN group, this is read from the interfaces
+    # themselves rather than through the gateway-shaped aliases.
+    - key: addressing
+      title: Addressing
+      icon: network
+      component: module
+      config:
+        module: ip-interfaces

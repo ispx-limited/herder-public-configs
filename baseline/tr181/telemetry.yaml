@@ -486,6 +486,69 @@ spec:
       interval: 0
     - path: "Device.IP.Interface.{i}.IPv6Address.{i}.Origin"
       interval: 0
+    # --- What relates one interface to another ---
+    # addressing.ts (interfaces.yaml) walks these to say which interface
+    # is the WAN, what address a LAN port or a radio is reached on, and
+    # which ports and SSIDs a bridge carries. All of it is configuration,
+    # read hourly; bisect and the availability cache keep a firmware
+    # without an object from poisoning the batch.
+    - path: "Device.IP.Interface.{i}.Alias"
+      interval: 3600
+    - path: "Device.IP.Interface.{i}.Name"
+      interval: 3600
+    # The delegated prefix lives on the WAN interface with Origin
+    # PrefixDelegation; the LAN's prefixes name it as their parent.
+    - path: "Device.IP.Interface.{i}.IPv6Prefix.{i}.Prefix"
+      interval: 900
+    - path: "Device.IP.Interface.{i}.IPv6Prefix.{i}.Origin"
+      interval: 3600
+    - path: "Device.IP.Interface.{i}.IPv6Prefix.{i}.ParentPrefix"
+      interval: 3600
+    # The default route names the interface the device itself treats as
+    # the WAN, which no instance number or address shape does.
+    - path: "Device.Routing.Router.{i}.IPv4Forwarding.{i}.Enable"
+      interval: 3600
+    - path: "Device.Routing.Router.{i}.IPv4Forwarding.{i}.DestIPAddress"
+      interval: 3600
+    - path: "Device.Routing.Router.{i}.IPv4Forwarding.{i}.DestSubnetMask"
+      interval: 3600
+    - path: "Device.Routing.Router.{i}.IPv4Forwarding.{i}.Interface"
+      interval: 3600
+    - path: "Device.Routing.Router.{i}.IPv4Forwarding.{i}.Status"
+      interval: 3600
+    - path: "Device.PPP.Interface.{i}.LowerLayers"
+      interval: 3600
+    - path: "Device.Ethernet.Link.{i}.LowerLayers"
+      interval: 3600
+    - path: "Device.Ethernet.VLANTermination.{i}.LowerLayers"
+      interval: 3600
+    - path: "Device.Bridging.Bridge.{i}.Port.{i}.LowerLayers"
+      interval: 3600
+    - path: "Device.Bridging.Bridge.{i}.Port.{i}.ManagementPort"
+      interval: 3600
+    # --- DHCPv4 server ---
+    # The pools the gateway hands LAN addresses from. Leases are the
+    # hosts table's, collected with it.
+    - path: "Device.DHCPv4.Server.Pool.{i}.Enable"
+      interval: 3600
+    - path: "Device.DHCPv4.Server.Pool.{i}.Status"
+      interval: 3600
+    - path: "Device.DHCPv4.Server.Pool.{i}.Interface"
+      interval: 3600
+    - path: "Device.DHCPv4.Server.Pool.{i}.MinAddress"
+      interval: 3600
+    - path: "Device.DHCPv4.Server.Pool.{i}.MaxAddress"
+      interval: 3600
+    - path: "Device.DHCPv4.Server.Pool.{i}.SubnetMask"
+      interval: 3600
+    - path: "Device.DHCPv4.Server.Pool.{i}.IPRouters"
+      interval: 3600
+    - path: "Device.DHCPv4.Server.Pool.{i}.DNSServers"
+      interval: 3600
+    - path: "Device.DHCPv4.Server.Pool.{i}.DomainName"
+      interval: 3600
+    - path: "Device.DHCPv4.Server.Pool.{i}.LeaseTime"
+      interval: 3600
 ---
 # Telemetry profile: TR-181 connected hosts table.
 #
