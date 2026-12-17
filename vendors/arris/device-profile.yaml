@@ -71,9 +71,9 @@ spec:
 #
 # A panel that is confidently wrong costs more than a missing one: an
 # operator reads "Link status: Up" and believes the uplink was checked.
-# There is no WAN group here, and Interfaces, Port forwards and Remote
-# access are gone with it; all three read through the same wrong alias
-# or are gateway functions.
+# There is no WAN group here, and Interfaces, DHCP server, Port forwards
+# and Remote access are gone with it: they read through the same wrong
+# alias or are gateway functions.
 #
 # What is kept is what the hardware does: its radios, the clients on
 # them and the map they form. Selected on product class alone, never
@@ -92,8 +92,18 @@ spec:
   # eth1 with aliases cpe-ethintf-1 and cpe-ethintf-2, so the name is
   # the better of the two and the map already shows it. A profile only
   # needs to name ports where the CPE names them badly.
-  dropSections: [interfaces, port-forwards, remote-access]
+  dropSections: [interfaces, dhcp-server, port-forwards, remote-access]
   sections:
+    # An extender has no WAN: what it holds is the address the gateway
+    # above it handed out, which is the one support looks for.
+    - key: overview
+      title: Overview
+      icon: gauge
+      component: overview
+      config:
+        identity:
+          - {label: Uplink IP address, canonical: canonical.interface.wan.ip_address}
+          - {label: Uplink IPv6 address, canonical: canonical.interface.wan.ipv6_address}
     - key: status
       title: Device status
       icon: info
