@@ -20,6 +20,7 @@ devices:
         - baseline-tr098-ui(10/1)
     telemetry:
       profiles:
+        - arris-ipv6-tr098
         - arris-remote-access
         - arris-wan-tr098
         - arris-wifi-tr098
@@ -31,6 +32,12 @@ devices:
         - tr098-wan
         - tr098-wifi
       parameters:
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.X_0000C5_IPv6Prefix.*.Prefix
+          source: arris-ipv6-tr098
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.X_0000C5_IPv6Prefix.*.Status
+          source: arris-ipv6-tr098
+          interval: 3600
         - path: InternetGatewayDevice.UserInterface.RemoteAccess.X_0000C5_Status
           source: arris-remote-access
           interval: 0
@@ -253,6 +260,39 @@ devices:
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MACAddress
           source: tr098-lan-eth
           interval: 0
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.Enable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceIPAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceSubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPServerEnable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MinAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MaxAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.SubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPRouters
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DNSServers
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DomainName
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPLeaseTime
+          source: tr098-lan-eth
+          interval: 3600
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MaxBitRate
           source: tr098-lan-eth
           interval: 3600
@@ -503,6 +543,12 @@ devices:
           source: tr098-wan
           interval: 900
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.ConnectionType
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Name
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.Name
           source: tr098-wan
           interval: 3600
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Uptime
@@ -658,6 +704,7 @@ devices:
         - baseline-tr098-ui(10/1)
     telemetry:
       profiles:
+        - arris-ipv6-tr098
         - arris-remote-access
         - arris-wan-tr098
         - arris-wifi-tr098
@@ -669,6 +716,12 @@ devices:
         - tr098-wan
         - tr098-wifi
       parameters:
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.X_0000C5_IPv6Prefix.*.Prefix
+          source: arris-ipv6-tr098
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.X_0000C5_IPv6Prefix.*.Status
+          source: arris-ipv6-tr098
+          interval: 3600
         - path: InternetGatewayDevice.UserInterface.RemoteAccess.X_0000C5_Status
           source: arris-remote-access
           interval: 0
@@ -891,6 +944,39 @@ devices:
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MACAddress
           source: tr098-lan-eth
           interval: 0
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.Enable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceIPAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceSubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPServerEnable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MinAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MaxAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.SubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPRouters
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DNSServers
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DomainName
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPLeaseTime
+          source: tr098-lan-eth
+          interval: 3600
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MaxBitRate
           source: tr098-lan-eth
           interval: 3600
@@ -1141,6 +1227,12 @@ devices:
           source: tr098-wan
           interval: 900
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.ConnectionType
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Name
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.Name
           source: tr098-wan
           interval: 3600
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Uptime
@@ -1557,6 +1649,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -2464,6 +2631,81 @@ devices:
         - path: Device.IP.Interface.*.IPv4Address.*.AddressingType
           source: tr181-ip
           interval: 3600
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.Radio.*.Enable
           source: tr181-multiap
           interval: 900
@@ -3161,6 +3403,81 @@ devices:
         - path: Device.IP.Interface.*.IPv4Address.*.AddressingType
           source: tr181-ip
           interval: 3600
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.Radio.*.Enable
           source: tr181-multiap
           interval: 900
@@ -3657,6 +3974,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -4194,6 +4586,39 @@ devices:
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MACAddress
           source: tr098-lan-eth
           interval: 0
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.Enable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceIPAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceSubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPServerEnable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MinAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MaxAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.SubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPRouters
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DNSServers
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DomainName
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPLeaseTime
+          source: tr098-lan-eth
+          interval: 3600
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MaxBitRate
           source: tr098-lan-eth
           interval: 3600
@@ -4447,6 +4872,12 @@ devices:
           source: tr098-wan
           interval: 900
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.ConnectionType
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Name
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.Name
           source: tr098-wan
           interval: 3600
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Uptime
@@ -5081,6 +5512,39 @@ devices:
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MACAddress
           source: tr098-lan-eth
           interval: 0
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.Enable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceIPAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceSubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPServerEnable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MinAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MaxAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.SubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPRouters
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DNSServers
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DomainName
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPLeaseTime
+          source: tr098-lan-eth
+          interval: 3600
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MaxBitRate
           source: tr098-lan-eth
           interval: 3600
@@ -5334,6 +5798,12 @@ devices:
           source: tr098-wan
           interval: 900
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.ConnectionType
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Name
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.Name
           source: tr098-wan
           interval: 3600
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Uptime
@@ -5590,6 +6060,39 @@ devices:
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MACAddress
           source: tr098-lan-eth
           interval: 0
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.Enable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceIPAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceSubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPServerEnable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MinAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MaxAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.SubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPRouters
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DNSServers
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DomainName
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPLeaseTime
+          source: tr098-lan-eth
+          interval: 3600
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MaxBitRate
           source: tr098-lan-eth
           interval: 3600
@@ -5843,6 +6346,12 @@ devices:
           source: tr098-wan
           interval: 900
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.ConnectionType
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Name
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.Name
           source: tr098-wan
           interval: 3600
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Uptime
@@ -6293,6 +6802,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -7018,6 +7602,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -7723,6 +8382,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -8436,6 +9170,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -9144,6 +9953,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -9836,6 +10720,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -10531,6 +11490,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -11226,6 +12260,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -11919,6 +13028,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -12612,6 +13796,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -13311,6 +14570,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -13808,6 +15142,39 @@ devices:
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MACAddress
           source: tr098-lan-eth
           interval: 0
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.Enable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceIPAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceSubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPServerEnable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MinAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MaxAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.SubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPRouters
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DNSServers
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DomainName
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPLeaseTime
+          source: tr098-lan-eth
+          interval: 3600
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MaxBitRate
           source: tr098-lan-eth
           interval: 3600
@@ -14058,6 +15425,12 @@ devices:
           source: tr098-wan
           interval: 900
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.ConnectionType
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Name
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.Name
           source: tr098-wan
           interval: 3600
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Uptime
@@ -14268,6 +15641,39 @@ devices:
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MACAddress
           source: tr098-lan-eth
           interval: 0
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.Enable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceIPAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceSubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPServerEnable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MinAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MaxAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.SubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPRouters
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DNSServers
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DomainName
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPLeaseTime
+          source: tr098-lan-eth
+          interval: 3600
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MaxBitRate
           source: tr098-lan-eth
           interval: 3600
@@ -14520,6 +15926,12 @@ devices:
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.ConnectionType
           source: tr098-wan
           interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Name
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.Name
+          source: tr098-wan
+          interval: 3600
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Uptime
           source: tr098-wan
           interval: 900
@@ -14693,6 +16105,39 @@ devices:
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MACAddress
           source: tr098-lan-eth
           interval: 0
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.Enable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceIPAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceSubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPServerEnable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MinAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MaxAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.SubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPRouters
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DNSServers
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DomainName
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPLeaseTime
+          source: tr098-lan-eth
+          interval: 3600
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MaxBitRate
           source: tr098-lan-eth
           interval: 3600
@@ -14946,6 +16391,12 @@ devices:
           source: tr098-wan
           interval: 900
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.ConnectionType
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Name
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.Name
           source: tr098-wan
           interval: 3600
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Uptime
@@ -15361,6 +16812,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -16063,6 +17589,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -16519,6 +18120,39 @@ devices:
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MACAddress
           source: tr098-lan-eth
           interval: 0
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.Enable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceIPAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceSubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPServerEnable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MinAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MaxAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.SubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPRouters
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DNSServers
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DomainName
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPLeaseTime
+          source: tr098-lan-eth
+          interval: 3600
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MaxBitRate
           source: tr098-lan-eth
           interval: 3600
@@ -16772,6 +18406,12 @@ devices:
           source: tr098-wan
           interval: 900
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.ConnectionType
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Name
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.Name
           source: tr098-wan
           interval: 3600
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Uptime
@@ -17184,6 +18824,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -17877,6 +19592,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -18570,6 +20360,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -19017,6 +20882,39 @@ devices:
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MACAddress
           source: tr098-lan-eth
           interval: 0
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.Enable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceIPAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPInterface.*.IPInterfaceSubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPServerEnable
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MinAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.MaxAddress
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.SubnetMask
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.IPRouters
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DNSServers
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DomainName
+          source: tr098-lan-eth
+          interval: 3600
+        - path: InternetGatewayDevice.LANDevice.*.LANHostConfigManagement.DHCPLeaseTime
+          source: tr098-lan-eth
+          interval: 3600
         - path: InternetGatewayDevice.LANDevice.*.LANEthernetInterfaceConfig.*.MaxBitRate
           source: tr098-lan-eth
           interval: 3600
@@ -19270,6 +21168,12 @@ devices:
           source: tr098-wan
           interval: 900
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.ConnectionType
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Name
+          source: tr098-wan
+          interval: 3600
+        - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANIPConnection.*.Name
           source: tr098-wan
           interval: 3600
         - path: InternetGatewayDevice.WANDevice.*.WANConnectionDevice.*.WANPPPConnection.*.Uptime
@@ -19682,6 +21586,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -20381,6 +22360,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0
@@ -21120,6 +23174,81 @@ devices:
         - path: Device.IP.Interface.*.IPv6Address.*.Origin
           source: tr181-ip
           interval: 0
+        - path: Device.IP.Interface.*.Alias
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.Name
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Prefix
+          source: tr181-ip
+          interval: 900
+        - path: Device.IP.Interface.*.IPv6Prefix.*.Origin
+          source: tr181-ip
+          interval: 3600
+        - path: Device.IP.Interface.*.IPv6Prefix.*.ParentPrefix
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestIPAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.DestSubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.PPP.Interface.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.Link.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Ethernet.VLANTermination.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.LowerLayers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.Bridging.Bridge.*.Port.*.ManagementPort
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Enable
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Status
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.Interface
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MinAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.MaxAddress
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.SubnetMask
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.IPRouters
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DNSServers
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.DomainName
+          source: tr181-ip
+          interval: 3600
+        - path: Device.DHCPv4.Server.Pool.*.LeaseTime
+          source: tr181-ip
+          interval: 3600
         - path: Device.WiFi.MultiAP.APDevice.*.MACAddress
           source: tr181-multiap
           interval: 0

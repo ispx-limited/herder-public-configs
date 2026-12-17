@@ -173,6 +173,18 @@ declare global {
     bulkDataCredential(): { username: string; password: string } | null;
 
     /**
+     * Where this device fetches a release of an app in the catalogue
+     * from: the build that applies to it, under a grant bound to it,
+     * the same link an app campaign puts in an install request. For a
+     * gateway that installs from an entry in its own software modules
+     * table, which the rule writes. A new link is minted on every
+     * call and lasts a day, so decide against what the device holds,
+     * not against the link. Null when no build of the release applies
+     * to the device, or the role delivers no app builds.
+     */
+    appDownloadURL(name: string, version: string): string | null;
+
+    /**
      * The credential the ACS authenticates a connection request with,
      * issued on first call and the same on every call after. A rule
      * writes it into `canonical.mgmt.connection_request_username` and
@@ -285,6 +297,52 @@ declare global {
     listGroups(): string[];
     addToGroup(path: string): void;
     removeFromGroup(path: string): void;
+
+    // ── Computed-mapping methods ──────────────────────────────────
+    // Injected into a computed mapping entry's script, which runs when
+    // the canonical is read, over the parameters the device has stored
+    // under the entry's `inputs`.
+
+    /**
+     * One input. An exact path gives its value, or null when the device
+     * has not reported it. A path with one `*` gives the instances under
+     * it, keyed by instance number, each a tree of what is stored below:
+     * `read("Device.IP.Interface.*")["2"].IPv4Address["1"].IPAddress`.
+     * A canonical input gives the other entry's answer.
+     */
+    read(path: string): string | MappingTree | null;
+    /** The first instance under `pattern`'s `*` that `predicate` accepts. */
+    find(pattern: string, predicate: (instance: MappingTree) => unknown): MappingTree | null;
+    /**
+     * The answer. `path` is `mapping.output`, or for a set output (one
+     * `{i}`) that name with a member's position, counted from 1, in place
+     * of `{i}`. Anything else fails the run.
+     */
+    write(path: string, value: string | number | boolean): void;
+  }
+
+  /** What `device.read` gives for a wildcard: instances, then leaves. */
+  interface MappingTree {
+    [segment: string]: string | MappingTree;
+  }
+
+  // ───────────────────────────────────────────────────────────────────
+  // Computed mappings
+  // ───────────────────────────────────────────────────────────────────
+
+  const mapping: MappingGlobal;
+
+  interface MappingGlobal {
+    /**
+     * The canonical this run answers, as the entry declares it. Entries
+     * that share a walk can share one script, which writes the one it
+     * was asked for.
+     */
+    readonly output: string;
+    /** Note something an operator debugging the entry should see. */
+    warn(message: string): void;
+    /** Fail the run: the canonical reads as compute_failed. */
+    error(message: string): void;
   }
 
   // ───────────────────────────────────────────────────────────────────
