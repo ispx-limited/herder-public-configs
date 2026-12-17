@@ -32,6 +32,33 @@ spec:
       valueType: string
       devicePath: Device.Users.User.1.Username
 ---
+# The two WAN facts the baseline leaves unmapped, because standard
+# TR-181 gives them no fixed address. This firmware gives each one:
+# the default route is the IPv4Forwarding row whose destination it
+# writes as 0.0.0.0 (an empty destination elsewhere), and the resolver
+# in use is the DNS.Client.Server row it reports Enabled, ahead of two
+# disabled static rows. Both hold whether the WAN is DHCP or PPP.
+apiVersion: mapping.herder.io/v1alpha1
+kind: MappingTable
+metadata:
+  name: wan-arcadyan
+spec:
+  mappings:
+    - canonical: canonical.interface.wan.default_gateway
+      valueType: string
+      instanceAlias:
+        object: Device.Routing.Router.1.IPv4Forwarding.
+        matchBy: DestIPAddress
+        matchValue: "0.0.0.0"
+      pathTemplate: Device.Routing.Router.1.IPv4Forwarding.{index}.GatewayIPAddress
+    - canonical: canonical.interface.wan.dns_servers
+      valueType: string
+      instanceAlias:
+        object: Device.DNS.Client.Server.
+        matchBy: Status
+        matchValue: Enabled
+      pathTemplate: Device.DNS.Client.Server.{index}.DNSServer
+---
 # A mapping profile replaces rather than extends, so the baseline
 # TR-181-over-CWMP list is restated. Keep it in step with
 # baseline-tr181-cwmp (baseline/tr181/mappings.yaml).
@@ -57,6 +84,7 @@ spec:
     - diagnostics-tr181
     - wifi-tr181
     - interfaces-tr181
+    - wan-arcadyan
     - voice-tr104i2
     - wifi-scan-tr181
     - wifi-capability-tr181
@@ -83,4 +111,106 @@ spec:
         values: [VRV9517]
   parameters:
     - path: "Device.Users.User.1.Username"
+      interval: 0
+---
+# What this gateway reports that the TR-181 baseline does not read.
+# Every leaf below was read off the surveyed unit. Settings ride the
+# hourly bucket, live state every inform.
+#
+# Left out: the X_ARC_COM CPU and memory leaves, which repeat
+# DeviceInfo values the baseline collects; X_00264D, which is debug
+# logs and their triggers, a GRE tunnel and hybrid access switches,
+# all settings with nothing to show; and every diagnostic input.
+apiVersion: telemetry.herder.io/v1alpha1
+kind: TelemetryProfile
+metadata:
+  name: arcadyan-vrv9517-state
+spec:
+  priority: 50
+  deviceSelector:
+    matchExpressions:
+      - key: productClass
+        operator: In
+        values: [VRV9517]
+  parameters:
+    # --- VDSL line: sync, margins, errors. NoSignal on a unit whose
+    # uplink is the Ethernet WAN port. ---
+    - path: "Device.DSL.Line.{i}.Enable"
+      interval: 3600
+    - path: "Device.DSL.Line.{i}.Status"
+      interval: 0
+    - path: "Device.DSL.Line.{i}.LinkStatus"
+      interval: 0
+    - path: "Device.DSL.Line.{i}.DownstreamNoiseMargin"
+      interval: 0
+    - path: "Device.DSL.Line.{i}.UpstreamNoiseMargin"
+      interval: 0
+    - path: "Device.DSL.Line.{i}.Stats.Showtime.ErroredSecs"
+      interval: 0
+    - path: "Device.DSL.Line.{i}.Stats.Showtime.SeverelyErroredSecs"
+      interval: 0
+    - path: "Device.DSL.Channel.{i}.DownstreamCurrRate"
+      interval: 0
+    - path: "Device.DSL.Channel.{i}.UpstreamCurrRate"
+      interval: 0
+    - path: "Device.DSL.Channel.{i}.Stats.Showtime.XTURCRCErrors"
+      interval: 0
+    - path: "Device.DSL.Channel.{i}.Stats.Showtime.XTUCCRCErrors"
+      interval: 0
+    # --- WAN addressing: the route and resolvers wan-arcadyan maps,
+    # and the per-protocol copies the firmware also keeps. ---
+    - path: "Device.Routing.Router.{i}.IPv4Forwarding.{i}.GatewayIPAddress"
+      interval: 0
+    - path: "Device.DNS.Client.Server.{i}.DNSServer"
+      interval: 0
+    - path: "Device.DNS.Client.Server.{i}.Status"
+      interval: 0
+    - path: "Device.DNS.Relay.Forwarding.{i}.DNSServer"
+      interval: 0
+    - path: "Device.DHCPv4.Client.{i}.IPRouters"
+      interval: 0
+    - path: "Device.DHCPv4.Client.{i}.DNSServers"
+      interval: 0
+    - path: "Device.PPP.Interface.{i}.IPCP.DNSServers"
+      interval: 0
+    - path: "Device.PPP.Interface.{i}.IPCP.RemoteIPAddress"
+      interval: 0
+    # --- IPv6: whether the WAN asks for a prefix, and what the LAN
+    # server hands out. ---
+    - path: "Device.DHCPv6.Client.{i}.Status"
+      interval: 0
+    - path: "Device.DHCPv6.Client.{i}.Interface"
+      interval: 3600
+    - path: "Device.DHCPv6.Server.Pool.{i}.Client.{i}.IPv6Address.{i}.IPAddress"
+      interval: 900
+    - path: "Device.DHCPv6.Server.Pool.{i}.Client.{i}.IPv6Prefix.{i}.Prefix"
+      interval: 900
+    # --- Clock: a gateway that is not synchronised fails TLS. ---
+    - path: "Device.Time.Status"
+      interval: 0
+    - path: "Device.Time.NTPServer1"
+      interval: 3600
+    # --- USB cellular backup: empty until a modem is fitted. ---
+    - path: "Device.Cellular.Interface.{i}.Status"
+      interval: 0
+    - path: "Device.Cellular.Interface.{i}.RSSI"
+      interval: 0
+    - path: "Device.Cellular.Interface.{i}.CurrentAccessTechnology"
+      interval: 0
+    # --- Ports, radios and access points: what the baseline leaves. ---
+    - path: "Device.Ethernet.Interface.{i}.Name"
+      interval: 3600
+    - path: "Device.Ethernet.Interface.{i}.LastChange"
+      interval: 0
+    - path: "Device.Ethernet.Interface.{i}.Stats.DiscardPacketsSent"
+      interval: 0
+    - path: "Device.Ethernet.Interface.{i}.Stats.DiscardPacketsReceived"
+      interval: 0
+    - path: "Device.WiFi.AccessPoint.{i}.Status"
+      interval: 0
+    - path: "Device.WiFi.Radio.{i}.Stats.ErrorsSent"
+      interval: 0
+    - path: "Device.WiFi.Radio.{i}.SupportedStandards"
+      interval: 3600
+    - path: "Device.ManagementServer.ConnectionRequestURL"
       interval: 0

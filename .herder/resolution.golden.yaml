@@ -23,6 +23,7 @@ devices:
     telemetry:
       profiles:
         - arcadyan-vrv9517-remote-access
+        - arcadyan-vrv9517-state
         - dataelements-wifi-rf
         - dataelements-wifi-scan
         - tr181-ethernet
@@ -39,6 +40,114 @@ devices:
       parameters:
         - path: Device.Users.User.1.Username
           source: arcadyan-vrv9517-remote-access
+          interval: 0
+        - path: Device.DSL.Line.*.Enable
+          source: arcadyan-vrv9517-state
+          interval: 3600
+        - path: Device.DSL.Line.*.Status
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DSL.Line.*.LinkStatus
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DSL.Line.*.DownstreamNoiseMargin
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DSL.Line.*.UpstreamNoiseMargin
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DSL.Line.*.Stats.Showtime.ErroredSecs
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DSL.Line.*.Stats.Showtime.SeverelyErroredSecs
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DSL.Channel.*.DownstreamCurrRate
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DSL.Channel.*.UpstreamCurrRate
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DSL.Channel.*.Stats.Showtime.XTURCRCErrors
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DSL.Channel.*.Stats.Showtime.XTUCCRCErrors
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.Routing.Router.*.IPv4Forwarding.*.GatewayIPAddress
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DNS.Client.Server.*.DNSServer
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DNS.Client.Server.*.Status
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DNS.Relay.Forwarding.*.DNSServer
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DHCPv4.Client.*.IPRouters
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DHCPv4.Client.*.DNSServers
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.PPP.Interface.*.IPCP.DNSServers
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.PPP.Interface.*.IPCP.RemoteIPAddress
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DHCPv6.Client.*.Status
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.DHCPv6.Client.*.Interface
+          source: arcadyan-vrv9517-state
+          interval: 3600
+        - path: Device.DHCPv6.Server.Pool.*.Client.*.IPv6Address.*.IPAddress
+          source: arcadyan-vrv9517-state
+          interval: 900
+        - path: Device.DHCPv6.Server.Pool.*.Client.*.IPv6Prefix.*.Prefix
+          source: arcadyan-vrv9517-state
+          interval: 900
+        - path: Device.Time.Status
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.Time.NTPServer1
+          source: arcadyan-vrv9517-state
+          interval: 3600
+        - path: Device.Cellular.Interface.*.Status
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.Cellular.Interface.*.RSSI
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.Cellular.Interface.*.CurrentAccessTechnology
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.Ethernet.Interface.*.Name
+          source: arcadyan-vrv9517-state
+          interval: 3600
+        - path: Device.Ethernet.Interface.*.LastChange
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.Ethernet.Interface.*.Stats.DiscardPacketsSent
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.Ethernet.Interface.*.Stats.DiscardPacketsReceived
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.WiFi.AccessPoint.*.Status
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.WiFi.Radio.*.Stats.ErrorsSent
+          source: arcadyan-vrv9517-state
+          interval: 0
+        - path: Device.WiFi.Radio.*.SupportedStandards
+          source: arcadyan-vrv9517-state
+          interval: 3600
+        - path: Device.ManagementServer.ConnectionRequestURL
+          source: arcadyan-vrv9517-state
           interval: 0
         - path: Device.WiFi.DataElements.Network.ControllerID
           source: dataelements-wifi-rf
