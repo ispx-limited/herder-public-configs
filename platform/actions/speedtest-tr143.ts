@@ -31,9 +31,15 @@ interface Result {
   limits: { cpu_bound: boolean; note: string };
 }
 
-const P = "InternetGatewayDevice.";
-const DL = P + "DownloadDiagnostics.";
-const UL = P + "UploadDiagnostics.";
+// The profile names the object that holds both diagnostics in its
+// config: InternetGatewayDevice. on TR-098, Device.IP.Diagnostics. on
+// TR-181.
+const root = String((ctx.config || {})["root"] ?? "");
+if (root === "") {
+  throw new Error("the profile's config names no root");
+}
+const DL = root + "DownloadDiagnostics.";
+const UL = root + "UploadDiagnostics.";
 
 function num(v: string | undefined): number | null {
   if (v === undefined || v === "") return null;
@@ -148,7 +154,7 @@ const ulCpe = cpeRate(UL, "TestBytesSent");
 
 const out: Result = {
   capability: action.capability,
-  // The CPE'"'"'s own figure wins when it exists; the server'"'"'s observation
+  // The CPE's own figure wins when it exists; the server's observation
   // of the same transfer fills vendor gaps, and the method says which.
   method:
     dlCpe === null && dlProbe !== null ? "tr143-http+server" : "tr143-http",

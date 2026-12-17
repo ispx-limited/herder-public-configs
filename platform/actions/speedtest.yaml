@@ -27,13 +27,16 @@ spec:
 
   # TR-098 devices. The TR-181 equivalent lives under
   # Device.IP.Diagnostics.*, which is a different parameter tree and so a
-  # separate profile rather than a branch inside this one.
+  # separate profile, speedtest-tr143-tr181 below.
   deviceSelector:
     matchExpressions:
       - key: "dataModel:igd"
         operator: Exists
 
   config:
+    # Where this profile's results are, for the normalizer: the object
+    # holding DownloadDiagnostics and UploadDiagnostics.
+    root: "InternetGatewayDevice."
     # Both directions run time-based (TR-143 section 4.3) for this many
     # seconds: the server streams for a fixed duration instead of a
     # fixed size, so the test measures a sustained rate at any line
@@ -92,5 +95,57 @@ spec:
         interval: 1s
       collect:
         - InternetGatewayDevice.UploadDiagnostics.
+
+  normalize: platform/actions/speedtest-tr143.ts
+---
+# The same test on TR-181 devices, where TR-143 sits under
+# Device.IP.Diagnostics. Only the selector, the root, the upload's
+# duration leaf and the collected objects differ; the canonical writes
+# resolve through diagnostics-tr181.
+apiVersion: actions.herder.io/v1alpha1
+kind: ActionProfile
+metadata:
+  name: speedtest-tr143-tr181
+spec:
+  capability: speedtest
+  title: Speed test
+  priority: 10
+  deviceSelector:
+    matchExpressions:
+      - key: "dataModel:device"
+        operator: Exists
+  config:
+    root: "Device.IP.Diagnostics."
+    test_seconds: "8"
+  timeout: 20m
+  steps:
+    - name: download
+      set:
+        canonical.diagnostics.download.url: "{{ .config.test_server }}/dntimebasedmode_{{ .config.test_seconds }}.txt?ref={{ .run.id }}"
+        canonical.diagnostics.download.state: Requested
+      awaitParam: canonical.diagnostics.download.state
+      awaitNotIn: [Requested, None]
+      pollInterval: 5s
+      timeout: 5m
+      probe:
+        url: "{{ .config.probe_server }}/live?ref={{ .run.id }}"
+        interval: 1s
+      collect:
+        - Device.IP.Diagnostics.DownloadDiagnostics.
+    - name: upload
+      set:
+        canonical.diagnostics.upload.url: "{{ .config.test_server }}/upload?ref={{ .run.id }}"
+        canonical.diagnostics.upload.test_file_length: "0"
+        Device.IP.Diagnostics.UploadDiagnostics.TimeBasedTestDuration: "{{ .config.test_seconds }}"
+        canonical.diagnostics.upload.state: Requested
+      awaitParam: canonical.diagnostics.upload.state
+      awaitNotIn: [Requested, None]
+      pollInterval: 5s
+      timeout: 5m
+      probe:
+        url: "{{ .config.probe_server }}/live?ref={{ .run.id }}"
+        interval: 1s
+      collect:
+        - Device.IP.Diagnostics.UploadDiagnostics.
 
   normalize: platform/actions/speedtest-tr143.ts

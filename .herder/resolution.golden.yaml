@@ -2133,7 +2133,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -2913,7 +2913,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -3687,7 +3687,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -4458,7 +4458,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -7281,7 +7281,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -8081,7 +8081,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -8867,7 +8867,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -9654,7 +9654,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -10434,7 +10434,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -11204,7 +11204,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -11974,7 +11974,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -12744,7 +12744,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -13512,7 +13512,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -14280,7 +14280,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -15061,7 +15061,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -17296,7 +17296,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -18080,7 +18080,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -19308,7 +19308,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -20076,7 +20076,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -20844,7 +20844,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -22070,7 +22070,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -22851,7 +22851,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
@@ -23665,7 +23665,7 @@ devices:
       ping: ping-tr181(10)
       self_test: self-test-tr181(10)
       server_selection: server-selection-tr181(10)
-      speedtest: ""
+      speedtest: speedtest-tr143-tr181(10)
       traceroute: traceroute-tr181(10)
       udp_echo: udp-echo-tr181(10)
       wifi_scan: wifi-scan-tr181(10)
