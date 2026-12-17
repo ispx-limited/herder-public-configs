@@ -1,0 +1,59 @@
+{
+  "waivers": [
+    {
+      "match": "module:remote-access.allowed_addresses",
+      "reason": "the VRV9517 web UI has no allow-list leaf; X_ARC_COM.ACSACL restricts the ACS, not the remote UI",
+      "evidence": "VRV9517 J936637791 on v6.00.18_build02, model of 5450 parameters walked 2026-12-17, UserInterface.RemoteAccess has Enable, Port, Protocol and SupportedProtocols only"
+    },
+    {
+      "match": "module:remote-access.idle_timeout",
+      "reason": "no idle timeout leaf for the remote UI",
+      "evidence": "VRV9517 J936637791 on v6.00.18_build02, model of 5450 parameters walked 2026-12-17, no timeout leaf under UserInterface, Users or X_ARC_COM"
+    },
+    {
+      "match": "module:remote-access.status",
+      "reason": "no live status leaf for the remote UI",
+      "evidence": "VRV9517 J936637791 on v6.00.18_build02, model of 5450 parameters walked 2026-12-17, no status leaf under UserInterface.RemoteAccess or X_ARC_COM"
+    },
+    {
+      "match": "module:voice.*",
+      "reason": "this firmware has no voice service",
+      "evidence": "VRV9517 J936637791 on v6.00.18_build02, Services.VoiceServiceNumberOfEntries 0, no VoiceService object in the 5450 parameter walk, and the unit answers 9005 for Device.Services.VoiceService."
+    },
+    {
+      "match": "object:Device.Services",
+      "reason": "the two leaves are the counts of voice and storage services, both 0, with no objects behind them",
+      "evidence": "VRV9517 J936637791 on v6.00.18_build02, VoiceServiceNumberOfEntries 0 and StorageServiceNumberOfEntries 0"
+    },
+    {
+      "match": "object:Device.X_00264D*",
+      "reason": "debug trace switches and their logs, a GRE tunnel, hybrid access and WAN shaper settings, and a WiFi reset trigger; settings and triggers with nothing to monitor",
+      "evidence": "VRV9517 J936637791 on v6.00.18_build02, 46 names under Device.X_00264D. in the 2026-12-17 walk"
+    },
+    {
+      "match": "object:Device.X_ARC_COM*",
+      "reason": "CPUUtilization and MemoryUtilization repeat DeviceInfo.ProcessStatus.CPUUsage and MemoryStatus, which the baseline reads; the rest are settings (LED, bridge mode, SSH, ACS ACL) and empty firmware strings for MoCA, booster and PON hardware this unit does not carry",
+      "evidence": "VRV9517 J936637791 on v6.00.18_build02, MemoryUtilization 45 against MemoryStatus 241152 free of 441208, read 2026-12-17"
+    },
+    {
+      "match": "object:Device.ATM",
+      "reason": "the ATM link layer under the DSL WAN; line state and errors are read from Device.DSL",
+      "evidence": "VRV9517 J936637791 on v6.00.18_build02, one ATM link over DSL.Channel.1, no platform surface for ATM"
+    },
+    {
+      "match": "object:Device.PTM",
+      "reason": "the PTM link layer under the VDSL WAN; line state and errors are read from Device.DSL",
+      "evidence": "VRV9517 J936637791 on v6.00.18_build02, one PTM link over DSL.Channel.1, no platform surface for PTM"
+    },
+    {
+      "match": "telemetry:rejected",
+      "reason": "baseline profiles ask for objects this firmware does not have: NeighboringWiFiDiagnostic, MultiAP, DataElements, WiFi.EndPoint, VoiceService, TemperatureStatus, DeviceInfo.Location, ConnReqJabberID and the radios' ChannelLastChange and ChannelLastSelectionReason",
+      "evidence": "VRV9517 J936637791 on v6.00.18_build02, none of these in the 5450 parameter walk, a live GetParameterNames of Device.WiFi. on 2026-12-17 returned the same 449 names, and the unit answers 9005 for each"
+    },
+    {
+      "match": "faults:cwmp:9005",
+      "reason": "the same absent objects as telemetry:rejected, faulted once per path before Herder drops them",
+      "evidence": "VRV9517 J936637791 on v6.00.18_build02, every 9005 names a path from the telemetry:rejected list"
+    }
+  ]
+}

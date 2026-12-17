@@ -1,0 +1,42 @@
+# Device UI profile for the Arcadyan VRV9517 (TR-181).
+#
+# The TR-181 baseline without the RF neighbours panel. Firmware
+# v6.00.18_build02 has no neighbour scan: NeighboringWiFiDiagnostic is
+# absent from a full walk of the tree (5450 parameters) and from a live
+# GetParameterNames of Device.WiFi. (449 parameters), no vendor tree
+# holds one under any other name, and the unit answers 9005 when asked
+# for it. A panel that can never fill teaches an operator to skip the
+# tab. Restore it here if a later build adds the object.
+apiVersion: deviceprofiles.herder.io/v1alpha1
+kind: DeviceProfile
+metadata:
+  name: arcadyan-vrv9517-ui
+spec:
+  priority: 50
+  extends: baseline-tr181-ui
+  deviceSelector:
+    matchExpressions:
+      - key: productClass
+        operator: In
+        values: [VRV9517]
+  # The sockets and radios with the alias each reports. There is no
+  # Ethernet.Interface.4: the uplink is Interface.5, eth0, aliased WAN.
+  ports:
+    - {id: wan, label: WAN, kind: wan, alias: WAN, entity: canonical.interface.wan}
+    - {id: lan1, label: LAN 1, kind: ethernet, alias: LAN1, entity: canonical.interface.lan.1}
+    - {id: lan2, label: LAN 2, kind: ethernet, alias: LAN2, entity: canonical.interface.lan.2}
+    - {id: lan3, label: LAN 3, kind: ethernet, alias: LAN3, entity: canonical.interface.lan.3}
+    - {id: wifi24, label: 2.4 GHz, kind: wifi, alias: WLAN_2_4, entity: canonical.wifi.radio.1}
+    - {id: wifi5, label: 5 GHz, kind: wifi, alias: WLAN_5, entity: canonical.wifi.radio.2}
+  sections:
+    - key: wifi
+      title: WiFi
+      icon: wifi
+      component: stack
+      config:
+        sections:
+          - key: wifi-radios
+            title: WiFi
+            component: module
+            config:
+              module: wifi

@@ -19,6 +19,14 @@
 # reference profiles modelled on them; a documentation OUI (00005E)
 # marks a family whose real OUI has not been recorded yet.
 devices:
+  # ---- Arcadyan: a TR-181 VDSL gateway --------------------------------
+  - name: arcadyan-vrv9517
+    oui: "507E5D"
+    manufacturer: Arcadyan
+    productClass: VRV9517
+    dataModels: [device]
+    protocols: [cwmp]
+
   # ---- ARRIS: TR-098 gateways and a mesh extender -------------------
   - name: arris-nvg578lx
     oui: "0000C5"
