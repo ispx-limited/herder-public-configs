@@ -88,7 +88,8 @@ spec:
 # missing ones.
 #
 # Port forwards and Remote access go with it, and Interfaces with them:
-# the faceplate's WAN tile reads through the same wrong alias. What is
+# the faceplate's WAN tile reads through the same wrong alias. DHCP
+# server goes too: handing out addresses is the gateway's job. What is
 # left is the radios, the clients on them and the map they form, which
 # is what these units are on the network for.
 apiVersion: deviceprofiles.herder.io/v1alpha1
@@ -107,8 +108,18 @@ spec:
   # Interfaces section to draw a faceplate from either. Checked on a
   # Fast281 and a Fast381 in service: both graphs carry the gateway,
   # its SSIDs and the clients, and nothing else.
-  dropSections: [interfaces, port-forwards, remote-access]
+  dropSections: [interfaces, dhcp-server, port-forwards, remote-access]
   sections:
+    # An extender has no WAN: what it holds is the address the gateway
+    # above it handed out, which is the one support looks for.
+    - key: overview
+      title: Overview
+      icon: gauge
+      component: overview
+      config:
+        identity:
+          - {label: Uplink IP address, canonical: canonical.interface.wan.ip_address}
+          - {label: Uplink IPv6 address, canonical: canonical.interface.wan.ipv6_address}
     # No WAN group. See the note above: on this hardware it is not
     # empty, it is wrong.
     - key: status

@@ -25,6 +25,14 @@ spec:
       title: Overview
       icon: gauge
       component: overview
+      # What support copies into another system when tracing a
+      # subscriber, beside the serial in the Identity panel.
+      config:
+        identity:
+          - {label: WAN IP address, canonical: canonical.interface.wan.ip_address}
+          - {label: WAN IPv6 address, canonical: canonical.interface.wan.ipv6_address}
+          - {label: Delegated prefix, canonical: canonical.interface.wan.ipv6_prefix}
+          - {label: WAN mode, canonical: canonical.interface.wan.mode}
     - key: status
       title: Device status
       icon: info
