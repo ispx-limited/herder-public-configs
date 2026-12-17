@@ -42,6 +42,7 @@ spec:
         operator: DoesNotExist
 
   config:
+    root: "InternetGatewayDevice."
     # Download stays time-based (seconds), driven through the URL path.
     test_seconds: "8"
     # Upload is sized: the CPE sends this many bytes and reports the
