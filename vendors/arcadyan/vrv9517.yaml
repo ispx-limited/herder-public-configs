@@ -1,0 +1,86 @@
+# Arcadyan VRV9517, a TR-181 VDSL gateway, surveyed on firmware
+# v6.00.18_build02 (5450 parameters, full walk).
+#
+# The standard tree carries almost everything, so this profile is the
+# baseline TR-181-over-CWMP list plus the remote access account. What
+# the baseline already gets right on this hardware, and so needs no
+# table here:
+#
+#   * The WAN port is Ethernet.Interface.5 (eth0, Upstream 1) and the
+#     LAN ports are Interface.1 to 3. interfaces-tr181 finds both by the
+#     Upstream flag. There is no Interface.4, although bridge Port.5
+#     still names it as a lower layer.
+#   * The default route is written as 0.0.0.0/0.0.0.0 rather than an
+#     empty destination, on IP.Interface.2, which addressing.ts reads.
+#   * X_ARC_COM.CPUUtilization and MemoryUtilization repeat
+#     DeviceInfo.ProcessStatus.CPUUsage and MemoryStatus, which the
+#     baseline telemetry already collects, so neither is streamed here.
+apiVersion: mapping.herder.io/v1alpha1
+kind: MappingTable
+metadata:
+  name: remote-access-arcadyan
+spec:
+  mappings:
+    # The firmware has one local account, Users.User.1, and it is the
+    # one with RemoteAccessCapable set. Its Username reads empty on the
+    # surveyed unit, so the module shows a blank login until the
+    # account is provisioned.
+    - canonical: canonical.mgmt.remote_access.password
+      valueType: string
+      devicePath: Device.Users.User.1.Password
+    - canonical: canonical.mgmt.remote_access.username
+      valueType: string
+      devicePath: Device.Users.User.1.Username
+---
+# A mapping profile replaces rather than extends, so the baseline
+# TR-181-over-CWMP list is restated. Keep it in step with
+# baseline-tr181-cwmp (baseline/tr181/mappings.yaml).
+apiVersion: mapping.herder.io/v1alpha1
+kind: MappingProfile
+metadata:
+  name: arcadyan-vrv9517-tr181
+spec:
+  priority: 50
+  deviceSelector:
+    matchExpressions:
+      - key: productClass
+        operator: In
+        values: [VRV9517]
+      - key: "dataModel:device"
+        operator: Exists
+      - key: "protocol:cwmp"
+        operator: Exists
+  parameterMappings:
+    - device-info-tr181
+    - firmware-tr181
+    - mgmt-tr181
+    - diagnostics-tr181
+    - wifi-tr181
+    - interfaces-tr181
+    - voice-tr104i2
+    - wifi-scan-tr181
+    - wifi-capability-tr181
+    - wifi-rf-tr181
+    - netdiag-tr181
+    - remote-access-tr181
+    - remote-access-arcadyan
+    - nat-tr181
+    - software-tr181
+    - oriel-home-tr181
+---
+# Collect the remote account's username, never its password: a
+# collected password is a password in telemetry history.
+apiVersion: telemetry.herder.io/v1alpha1
+kind: TelemetryProfile
+metadata:
+  name: arcadyan-vrv9517-remote-access
+spec:
+  priority: 50
+  deviceSelector:
+    matchExpressions:
+      - key: productClass
+        operator: In
+        values: [VRV9517]
+  parameters:
+    - path: "Device.Users.User.1.Username"
+      interval: 0

@@ -1,0 +1,61 @@
+# CVE-2021-20090, the path traversal in Arcadyan's web interface that
+# bypasses authentication. Tenable confirmed it on the VRV9517 under
+# three operator builds (TRA-2021-13, list updated 20 July 2021). The
+# public CVE record names only Buffalo products, so no feed match will
+# ever reach this hardware, which is why it is an Advisory and not left
+# to the CpeBinding below.
+apiVersion: compliance.herder.io/v1alpha1
+kind: Advisory
+metadata:
+  name: arcadyan-vrv9517-cve-2021-20090
+spec:
+  title: Authentication bypass by path traversal in the web interface (CVE-2021-20090)
+  severity: critical
+  description: >-
+    A crafted path lets an unauthenticated request reach pages that
+    should need a login, including ones that change the configuration.
+    It was exploited in the wild in August 2021 to load a Mirai variant.
+    Tenable confirmed it on VRV9517 firmware 6.00.17 build04 (Spark NZ
+    Smart Modem), 6.00.16 build01 (Skinny Smart Modem) and 5.00.48
+    build453 (KPN ExperiaBox V10A), and lists only builds it tested.
+  remediation: >-
+    Upgrade to a build the operator's firmware vendor states is fixed,
+    and keep the web interface closed to the WAN until then.
+  references:
+    - https://www.tenable.com/security/research/tra-2021-13
+    - https://kb.cert.org/vuls/id/914124
+  deviceSelector:
+    matchLabels:
+      manufacturer: Arcadyan
+      productClass: VRV9517
+    matchExpressions:
+      # Exact builds, because these strings are not semver. Each is
+      # listed in the form this firmware reports (v6.00.18_build02 on
+      # the surveyed unit) and as Tenable printed it.
+      - key: firmwareVersion
+        operator: In
+        values:
+          - "v6.00.17_build04"
+          - "v6.00.16_build01"
+          - "v5.00.48_build453"
+          - "6.00.17 build04"
+          - "6.00.16 build01"
+          - "5.00.48 build453"
+---
+# The feed identity this product would carry. The CPE dictionary has no
+# VRV9517 entry yet (only the VRV9506JAC23), so today this binding
+# matches nothing; it is here so records appear without a config change
+# once the product is catalogued.
+apiVersion: compliance.herder.io/v1alpha1
+kind: CpeBinding
+metadata:
+  name: arcadyan-vrv9517
+spec:
+  deviceSelector:
+    matchLabels:
+      manufacturer: Arcadyan
+      productClass: VRV9517
+  cpe: "cpe:2.3:o:arcadyan:vrv9517_firmware"
+  # The unit reports v6.00.18_build02; this reads 6.00.18.
+  versionExtract: "^v?([0-9][0-9.]*)"
+  unspecifiedVersions: ignore
