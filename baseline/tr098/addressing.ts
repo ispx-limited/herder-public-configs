@@ -204,7 +204,7 @@ if (FIELD[out] !== undefined) {
     device.write("canonical.wifi.radio.1.ip_address", join(a));
     device.write("canonical.wifi.radio.2.ip_address", join(a));
   }
-} else {
+} else if (out.indexOf("canonical.ip.interface.") === 0) {
   // canonical.ip.interface.{i}.<field>: the LAN first, then each WAN
   // connection holding an address.
   const field = out.split(".").pop() || "";

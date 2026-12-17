@@ -461,7 +461,7 @@ if (wan !== "" && (out === "canonical.interface.wan.status" || out === "canonica
     const t = ifaces[m[1]];
     device.write("canonical.dhcp.server.pool." + pk[i] + ".interface", str(t, "Alias") || str(t, "Name") || "IP.Interface." + m[1]);
   }
-} else {
+} else if (out.indexOf("canonical.ip.interface.") === 0) {
   // canonical.ip.interface.{i}.<field>: one row per IP interface of
   // type Normal, in instance order.
   const field = out.split(".").pop() || "";
