@@ -1,7 +1,7 @@
 # STUN on the CPE, so the ACS can reach it through its NAT (TR-069
 # Annex G).
 #
-# DISABLED AND UNCONFIGURED ON PURPOSE. This rule writes five
+# DISABLED AND UNCONFIGURED ON PURPOSE. This rule writes up to seven
 # parameters to every device it matches. Copy it into your own config
 # repository, rename it, set the config below, prove it on one device,
 # then enable it. See ../README.md.
