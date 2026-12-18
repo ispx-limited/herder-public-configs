@@ -40,6 +40,19 @@
   device.set(MS + "STUNServerAddress", server);
   device.set(MS + "STUNServerPort", port);
   device.set(MS + "STUNMinimumKeepAlivePeriod", minKeepAlive);
-  device.set(MS + "STUNMaximumKeepAlivePeriod", maxKeepAlive);
+  // int in both data models, where -1 means no maximum. A number is
+  // otherwise written as unsignedInt, which a CPE that checks types
+  // refuses along with the rest of the write.
+  device.set(MS + "STUNMaximumKeepAlivePeriod", maxKeepAlive, { type: "int" });
+  // The credential the device signs its Binding Requests with. With it,
+  // Herder verifies the device's NAT binding at the STUN server and
+  // sends connection requests there, rather than to the address the
+  // last Inform reported. Null when the role has no credential store;
+  // the device then works from that address alone.
+  const cred = device.stunCredential();
+  if (cred) {
+    device.set(MS + "STUNUsername", cred.username);
+    device.set(MS + "STUNPassword", cred.password);
+  }
   device.set(MS + "STUNEnable", true);
 })();
